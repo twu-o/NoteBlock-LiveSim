@@ -291,7 +291,23 @@ label[for=div] .dd:not(:disabled){padding-right:32px}
 .chd .csw{width:44px;height:44px;min-height:0;padding:0;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--edge)}
 .chd .csw i{width:20px;height:20px;border-radius:50%}
 .chd .csw:disabled{cursor:default}
-.ddm.cpm button:hover,.ddm.cpm button:focus-visible{background:var(--sw);box-shadow:0 0 0 2px var(--toolBg),0 0 0 4px var(--edge)}
+.ddm.cpm{width:236px;max-height:none;overflow:visible;padding:12px}
+.cpm .sv{position:relative;height:140px;border-radius:8px;cursor:crosshair;touch-action:none}
+.cpm .hu{position:relative;height:12px;margin:12px 0 10px;border-radius:7px;cursor:pointer;touch-action:none;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.cpm .sv i,.cpm .hu i{position:absolute;width:14px;height:14px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 1px 3px rgba(0,0,0,.3);transform:translate(-50%,-50%);pointer-events:none}
+.cpm .hu i{top:50%;width:18px;height:18px}
+.cpm .rw{display:flex;gap:8px;align-items:center}
+.cpm .cu{width:36px;height:36px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.cpm .rw input{flex:1;min-width:0;height:36px;font:15px Consolas,monospace;padding:0 8px}
+.cpm .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.ddm.cpm .sw button{min-height:0;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:7px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ddm.cpm .sw button::before{display:none}
+.ddm.cpm .sw button:hover,.ddm.cpm .sw button:focus-visible{background:var(--sw);transform:scale(1.12)}
+.ddm.cpm .sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--toolBg),0 0 0 4px var(--txt)}
+.cpm .ft{display:flex;gap:8px;margin-top:12px}
+.ddm.cpm .ft button{flex:1;min-height:40px;width:auto;padding:0 8px;border:1px solid var(--edge);background:var(--toolBg);font-weight:700}
+.ddm.cpm .ft button.pri{background:var(--metal);border-color:var(--metal);color:var(--board)}
+.ddm.cpm .ft button::before{display:none}
 .card::before{top:18px;right:16px;content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--pc);display:none}
 .bd>.nb em{position:relative;z-index:1}
 .bd>.nb{padding-bottom:calc(var(--cs,38px)*.14);--fw:max(1.5px,calc(var(--cs,38px)*.045));--pq:color-mix(in oklch,var(--pp) 70%,#fff);display:grid;place-items:center;background:linear-gradient(to top,var(--pq) 0 20%,#fff 20% calc(20% + var(--fw)),var(--pc) 0)}
@@ -542,7 +558,7 @@ function renderCards(){
  const fa=document.activeElement,keep=fa&&fa.matches&&fa.matches('.seqt')?{k:fa.dataset.seq,v:fa.value,a:fa.selectionStart,b:fa.selectionEnd,bad:fa.classList.contains('bad')}:null;
  $('cards').innerHTML=S.parts.map((q,k)=>{
   const bl=blocks(k),opts=INST.map((I,i)=>`<option value="${i}"${i===q.i?' selected':''}>${I[0]}</option>`).join('');
-  return `<article class="card${q.mu?' muted':''}" style="--pc:${q.c}" data-k="${k}"><div class="chd"><button type="button" class="csw" data-cp="${k}"${editing?'':' disabled'} aria-label="色" aria-haspopup="listbox" aria-expanded="false" id="pc${k}"><i style="background:${q.c}"></i></button><input type="text" data-f="n"${editing?'':' disabled'} value="${esc(q.n)}" aria-label="パート名" id="pn${k}" maxlength="20"><select data-f="i"${editing?'':' disabled'} aria-label="楽器" id="pi${k}">${opts}</select>${S.parts.length>1?`<button type="button" class="del eo" data-del="${k}" aria-label="パートを削除"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`:''}</div>
+  return `<article class="card${q.mu?' muted':''}" style="--pc:${q.c}" data-k="${k}"><div class="chd"><button type="button" class="csw" data-cp="${k}"${editing?'':' disabled'} aria-label="色" aria-haspopup="dialog" aria-expanded="false" id="pc${k}"><i style="background:${q.c}"></i></button><input type="text" data-f="n"${editing?'':' disabled'} value="${esc(q.n)}" aria-label="パート名" id="pn${k}" maxlength="20"><select data-f="i"${editing?'':' disabled'} aria-label="楽器" id="pi${k}">${opts}</select>${S.parts.length>1?`<button type="button" class="del eo" data-del="${k}" aria-label="パートを削除"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`:''}</div>
   <div class="under"><span>下：<b>${INST[q.i][1]}</b></span><button type="button" class="mute eye" data-hide="${k}" aria-pressed="${!!q.hd}" aria-label="非表示" title="非表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/>${q.hd?'<path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':''}</svg></button><button type="button" class="mute" data-mute="${k}" aria-pressed="${!!q.mu}" aria-label="ミュート" title="ミュート"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(${q.mu?-1.5:-1} 0)"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${q.mu?'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'}</g></svg></button></div>
   <div class="blks">${bl.length?bl.map(p=>`<span class="blk"><em>${nm(k,p)}</em>${p}回<small>${jpn(k,p)}</small></span>`).join(''):'<span class="none">音なし</span>'}</div>
   <div class="seqw"><button type="button" class="seqc" data-copy="${k}">コピー</button><textarea class="seqt" data-seq="${k}" spellcheck="false" autocomplete="off" aria-label="叩く順" rows="${Math.ceil(Math.ceil(S.len/S.meas)/4)}"${editing?'':' readonly'}>${esc(seqText(k))}</textarea></div></article>`}).join('');
@@ -576,7 +592,7 @@ function syncDD(){document.querySelectorAll('select').forEach(sel=>{let b=sel.ne
   b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openDD(sel,b)}}}
  const o=sel.options[sel.selectedIndex];b.textContent=o?o.textContent:'';b.disabled=sel.disabled;
  const l=sel.getAttribute('aria-label')||(sel.labels&&sel.labels[0]?sel.labels[0].firstChild.textContent.trim():'');if(l)b.setAttribute('aria-label',l+': '+b.textContent)})}
-function closeDD(f){if(!ddOpen)return;const {m,b}=ddOpen;m.remove();b.setAttribute('aria-expanded','false');ddOpen=null;if(f)b.focus()}
+function closeDD(f){if(!ddOpen)return;const {m,b,done}=ddOpen;m.remove();b.setAttribute('aria-expanded','false');ddOpen=null;if(done)done(f);else if(f)b.focus()}
 function openDD(sel,b){closeDD();if(sel.disabled)return;const m=document.createElement('div');m.className='ddm';m.setAttribute('role','listbox');
  [...sel.options].forEach((o,i)=>{const it=document.createElement('button');it.type='button';it.setAttribute('role','option');it.setAttribute('aria-selected',i===sel.selectedIndex);it.textContent=o.textContent;
   it.onclick=()=>{const ch=sel.selectedIndex!==i;sel.selectedIndex=i;closeDD(true);if(ch)sel.dispatchEvent(new Event('change',{bubbles:true}));syncDD()};m.appendChild(it)});
@@ -677,14 +693,33 @@ document.addEventListener('pointermove',e=>{if(!drag)return;const el=document.el
 document.addEventListener('pointerup',()=>{drag=null});
 $('cards').addEventListener('input',e=>{const f=e.target.dataset.f,k=+e.target.closest('[data-k]').dataset.k;if(f!=='n')return;S.parts[k].n=e.target.value.slice(0,20);renderChips();if(!playing)perf(startStep);save()});
 $('cards').addEventListener('change',e=>{const f=e.target.dataset.f;if(!f||f==='n')return;const k=+e.target.closest('[data-k]').dataset.k;snap();S.parts[k][f]=f==='i'?+e.target.value:e.target.value;render()});
-function openCP(b){closeDD();const k=+b.dataset.cp,cur=S.parts[k].c.toLowerCase();const m=document.createElement('div');m.className='ddm cpm';m.setAttribute('role','listbox');
- PAL.forEach(c=>{const it=document.createElement('button');it.type='button';it.setAttribute('role','option');it.setAttribute('aria-selected',c===cur);it.setAttribute('aria-label',c);it.style.setProperty('--sw',c);
-  it.onclick=()=>{closeDD(true);if(S.parts[k].c.toLowerCase()!==c){snap();S.parts[k].c=c;render()}};m.appendChild(it)});
- m.onkeydown=e=>{const its=[...m.children],i=its.indexOf(document.activeElement),mv={ArrowRight:1,ArrowLeft:-1,ArrowDown:4,ArrowUp:-4}[e.key];
-  if(mv){e.preventDefault();its[Math.max(0,Math.min(its.length-1,i+mv))].focus()}else if(e.key==='Escape'||e.key==='Tab'){e.preventDefault();closeDD(true)}};
+const h2v=x=>{const r=parseInt(x.slice(1,3),16)/255,g=parseInt(x.slice(3,5),16)/255,b=parseInt(x.slice(5,7),16)/255,mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);let h=0;if(d)h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return [(h*60+360)%360,mx?d/mx:0,mx]};
+const v2h=(h,s,v)=>{const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return '#'+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')};
+function openCP(b){closeDD();const k=+b.dataset.cp,org=S.parts[k].c.toLowerCase(),card=b.closest('.card'),sw=b.querySelector('i');let hsv=h2v(org),hx=org,mode=null;
+ const m=document.createElement('div');m.className='ddm cpm';m.setAttribute('role','dialog');m.setAttribute('aria-label','パートの色');
+ m.innerHTML='<div class="sv"><i></i></div><div class="hu"><i></i></div><div class="rw"><span class="cu"></span><input spellcheck="false" maxlength="7" aria-label="色コード"></div>'+
+  '<div class="sw">'+PAL.map(c=>`<button type="button" data-c="${c}" aria-label="${c}" style="--sw:${c}"></button>`).join('')+'</div>'+
+  '<div class="ft"><button type="button" data-x="0">取り消し</button><button type="button" class="pri" data-x="1">決定</button></div>';
+ const sv=m.querySelector('.sv'),svI=sv.firstChild,hu=m.querySelector('.hu'),huI=hu.firstChild,cu=m.querySelector('.cu'),tx=m.querySelector('input');
+ const show=c=>{sw.style.background=c;if(card)card.style.setProperty('--pc',c)};
+ const paint=fromText=>{hx=v2h(...hsv);sv.style.background=`linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(${hsv[0]},100%,50%))`;
+  svI.style.left=hsv[1]*100+'%';svI.style.top=(1-hsv[2])*100+'%';svI.style.background=hx;huI.style.left=hsv[0]/360*100+'%';huI.style.background=`hsl(${hsv[0]},100%,50%)`;
+  cu.style.background=hx;if(!fromText)tx.value=hx;m.querySelectorAll('[data-c]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.c===hx));show(hx)};
+ const drag=(el,fn)=>el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);
+  const mv=ev=>{const r=el.getBoundingClientRect();fn(Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height)));paint()};
+  mv(e);el.onpointermove=mv;el.onpointerup=el.onpointercancel=()=>{el.onpointermove=null}});
+ drag(sv,(x,y)=>{hsv[1]=x;hsv[2]=1-y});drag(hu,x=>{hsv[0]=Math.min(359.9,x*360)});
+ tx.oninput=()=>{let v=tx.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{3}$/i.test(v))v='#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];if(/^#[0-9a-f]{6}$/i.test(v)){hsv=h2v(v.toLowerCase());paint(true)}};
+ m.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.c){hsv=h2v(t.dataset.c);paint()}else if(t.dataset.x){mode=t.dataset.x==='1'?'ok':'cancel';closeDD(true)}};
+ m.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();mode='cancel';closeDD(true);return}
+  if(e.key==='Enter'&&e.target===tx){e.preventDefault();closeDD(true);return}
+  const its=[...m.querySelectorAll('[data-c]')],i=its.indexOf(document.activeElement),mv={ArrowRight:1,ArrowLeft:-1,ArrowDown:6,ArrowUp:-6}[e.key];
+  if(mv&&i>=0){e.preventDefault();its[Math.max(0,Math.min(its.length-1,i+mv))].focus()}};
  document.body.appendChild(m);const r=b.getBoundingClientRect(),h=m.offsetHeight,below=innerHeight-r.bottom;
  m.style.top=(below<h+8&&r.top>below?Math.max(8,r.top-h-4):r.bottom+4)+'px';m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';
- b.setAttribute('aria-expanded','true');ddOpen={m,b};(m.querySelector('[aria-selected=true]')||m.firstChild).focus()}
+ b.setAttribute('aria-expanded','true');
+ ddOpen={m,b,done:f=>{if(mode==='cancel'||hx===org){show(org);if(f)b.focus();return}snap();S.parts[k].c=hx;render();if(f){const nb=$('pc'+k);if(nb)nb.focus()}}};
+ paint();(m.querySelector('[aria-pressed=true]')||tx).focus()}
 $('cpOut').onclick=()=>copy($('out').value,$('cpOut'));
 $('cards').addEventListener('click',e=>{const cp=e.target.closest('[data-cp]');if(cp&&editing){if(ddOpen&&ddOpen.b===cp)closeDD();else openCP(cp);return}
  const d=e.target.closest('[data-del]'),c=e.target.closest('[data-copy]');
