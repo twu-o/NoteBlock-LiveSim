@@ -78,9 +78,12 @@ body.big #rollS,body.big .duo~section{display:none}
 .pr.mg .cur.on{background:var(--pad);display:flex;flex-direction:column;gap:3px;padding:3px}
 .pr.mg .cur.on i{flex:1;width:100%;display:grid;place-items:center;border-radius:9px;background:var(--pc);color:#fff;font-style:normal}
 .pr.mg .nx i{font-style:normal;color:var(--pc)}
-.pr.mg .nx span{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;font-size:11px;line-height:1}
+#perfS .pr.mg .nx span{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;font-size:19px;line-height:1;height:48px}
+#perfS .pr.mg .nx span:has(i+i){font-size:14px}
+#perfS .pr.mg .nx span:has(i+i+i){font-size:11px}
+#perfS .pr.mg .cur{font-size:28px}
 #perfS .pr.mg{grid-template-columns:72px minmax(0,1fr)}
-.pr.mg .cur.on i{font-size:16px}
+.pr.mg .cur.on i{font-size:19px}
 .pr.mg .cur.on i:only-child{font-size:inherit}
 body.one label[for="pf"]{display:none}
 body.one .stage{overflow:hidden;overscroll-behavior:contain}
@@ -277,10 +280,9 @@ header .tp .ck input,#themeB .kn,#bigB .kn{position:absolute;left:16px;top:50%;t
 .ddm button[aria-selected]::before{position:absolute;left:8px;top:50%;margin:-3px 0 0}
 body.editing .card .del{position:absolute;top:-12px;right:-12px;width:24px;height:24px;min-height:0;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--toolBg);z-index:3}
 body.editing .card .del:hover{color:#c0392b;border-color:#c0392b}
-.cur.on{box-shadow:0 0 0 3px var(--pp,var(--pc))}
+.cur.on{box-shadow:0 0 0 3px var(--txt)}
 .nx span.up{box-shadow:0 0 0 3px var(--upc,var(--txt))}
 body:not(.g-both) .nx span.up{box-shadow:none}
-body.g-none .cur.on{box-shadow:none}
 .under>span{font-family:"Noto Sans JP","Yu Gothic UI",sans-serif}
 label[for=div] .dd{font:400 16px Consolas,monospace;gap:0;position:relative}
 label[for=div] .dd::after{position:absolute;right:12px;top:50%;margin:-6px 0 0}
