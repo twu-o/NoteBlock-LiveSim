@@ -80,7 +80,7 @@ body.big #rollS,body.big .duo~section{display:none}
 .pr.mg .cur.on i{flex:1;width:100%;display:grid;place-items:center;border-radius:9px;background:var(--pc);color:#fff;font-style:normal}
 .pr.mg .nx i{font-style:normal;color:var(--pc)}
 .pr.mg .nx span{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;font-size:11px;line-height:1}
-.pr.mg .pn b{font-size:14px}
+#perfS .pr.mg{grid-template-columns:72px minmax(0,1fr)}
 .pr.mg .cur.on i{font-size:16px}
 .pr.mg .cur.on i:only-child{font-size:inherit}
 body.one label[for="pf"]{display:none}
@@ -549,7 +549,7 @@ function perf(st,cnt){
  let h='';
  if(oneBoard()){const on=onB(),q0=S.parts[on[0]],cell=s=>on.map(k=>{const t=symAt(k,s);return t?`<i style="--pc:${S.parts[k].c}">${t}</i>`:''}).join('');
   const cur=cnt?'':cell(st);let nx='';for(let j=1;j<=8;j++){const s=st+j;nx+=`<span class="${s%S.meas===0&&s<S.len?'ms':''}">${s<S.len?(cell(s)||'・'):''}</span>`}
-  $('perf').innerHTML=`<div class="pr mg" style="--pc:${q0.c}"><div class="pn"><b>${on.map(k=>esc(S.parts[k].n)).join('・')}</b></div><div class="cur${cur?' on':''}">${cur||'・'}</div><div class="nx">${nx}</div></div>`;
+  $('perf').innerHTML=`<div class="pr mg" style="--pc:${q0.c}"><div class="cur${cur?' on':''}">${cur||'・'}</div><div class="nx">${nx}</div></div>`;
   $('clk').textContent=cnt?'COUNT '+cnt:(st+1)+'/'+S.len;progTo(st,cnt);return}
  h+=ks.map(k=>{const q=S.parts[k],cur=cnt?'':symAt(k,st);let nx='';for(let j=1;j<=8;j++){const s=st+j;nx+=`<span class="${s%S.meas===0&&s<S.len?'ms':''}">${s<S.len?(symAt(k,s)||'・'):''}</span>`}
   return `<div class="pr${q.mu?' muted':''}" data-pk="${k}" style="--pc:${q.c}"><div class="pn mv"><i class="grip" aria-hidden="true"></i><b>${esc(q.n)}</b><small>${INST[q.i][0]}</small></div><div class="cur${cur?' on':''}">${cur||'・'}</div><div class="nx">${nx}</div></div>`}).join('');
@@ -584,7 +584,7 @@ function openDD(sel,b){closeDD();if(sel.disabled)return;const m=document.createE
  m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';
  b.setAttribute('aria-expanded','true');ddOpen={m,b};(m.children[sel.selectedIndex]||m.firstChild).focus()}
 addEventListener('pointerdown',e=>{if(ddOpen&&!ddOpen.m.contains(e.target)&&!ddOpen.b.contains(e.target))closeDD()},true);
-addEventListener('scroll',e=>{if(ddOpen&&!ddOpen.m.contains(e.target))closeDD()},true);
+addEventListener('scroll',e=>{if(ddOpen&&!ddOpen.m.contains(e.target)&&(e.target===document||e.target.contains&&e.target.contains(ddOpen.b)))closeDD()},true);
 addEventListener('resize',()=>closeDD());
 function progTo(st,cnt){const p=$('prog');if(!p)return;
  if(!playing||cnt){p.style.transition='none';p.style.width=(cnt?0:st/S.len*100)+'%';return}
