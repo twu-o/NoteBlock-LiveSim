@@ -84,7 +84,13 @@ body.big #rollS,body.big .duo~section{display:none}
 .pr.mg .cur.on i{font-size:16px}
 .pr.mg .cur.on i:only-child{font-size:inherit}
 body.one label[for="pf"]{display:none}
-.ovs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+.ovs{display:flex;flex-wrap:nowrap;gap:6px;width:0;min-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab;padding:2px 0}
+.ovs::-webkit-scrollbar{display:none}
+.ovs.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px);mask-image:linear-gradient(90deg,transparent,#000 24px)}
+.ovs.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+.ovs.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.ovs .ovc{flex:none}
+.ovs.drag{cursor:grabbing}
 .ovc{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;font-size:13px;font-weight:500;color:var(--mut);background:transparent;border:1px solid var(--edge);border-radius:999px}
 .ovc i{width:9px;height:9px;border-radius:50%;background:var(--pc);opacity:.45}
 .ovc[aria-pressed="true"]{color:var(--txt);border-color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent)}
@@ -493,9 +499,17 @@ function stage(st,cnt){
   if(one)S.parts.forEach((o,j)=>{if(j===k||!onB().includes(j))return;const P=pos(j).m,L=new Set(cnt?[]:psAt(j,st)),U=new Set(nextPs(j,st));P.forEach((c,p)=>{h+=`<span class="nb ov${L.has(p)?' lit':''}${U.has(p)?' up':''}" style="--pc:${o.c};--pp:${pc(p)};grid-area:${c[1]+1}/${c[0]+1}" aria-hidden="true"><em>${nm(j,p)}</em></span>`})});
   const ovs=one?`<div class="ovs" role="group" aria-label="重ねて表示">${S.parts.map((o,j)=>o.hd?'':`<button type="button" class="ovc" data-ov="${j}" aria-pressed="${onB().includes(j)}" style="--pc:${o.c}"><i></i>${esc(o.n)}</button>`).join('')}</div>`:'';
   return `<div class="pz" data-pk="${k}" style="--pc:${q.c}"><div class="bd">${h}</div>${one?'':`<div class="base mv"><i class="grip" aria-hidden="true"></i><b>${esc(q.n)}</b> ${INST[q.i][0]}</div>`}${ovs}</div>`}).join('');
+ ovInit();
 }
+let ovX=0;const ovFade=o=>{o.classList.toggle('fl',o.scrollLeft>2);o.classList.toggle('fr',o.scrollLeft<o.scrollWidth-o.clientWidth-2);o.style.justifyContent=o.scrollWidth>o.clientWidth+1?'flex-start':'center'};
+function ovInit(){const o=document.querySelector('#stage .ovs');if(!o)return;o.scrollLeft=ovX;ovFade(o);
+ o.addEventListener('scroll',()=>{ovX=o.scrollLeft;ovFade(o)},{passive:true});
+ o.addEventListener('wheel',e=>{if(o.scrollWidth<=o.clientWidth)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;e.preventDefault();o.scrollLeft+=d},{passive:false});
+ let dr=null;o.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dr={x:e.clientX,l:o.scrollLeft,m:false}});
+ o.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x;if(!dr.m&&Math.abs(dx)>4){dr.m=true;o.classList.add('drag');o.setPointerCapture(e.pointerId)}if(dr.m)o.scrollLeft=dr.l-dx});
+ const end=e=>{if(dr&&dr.m){o.classList.remove('drag');o.dataset.nc='1';setTimeout(()=>delete o.dataset.nc,0)}dr=null};o.addEventListener('pointerup',end);o.addEventListener('pointercancel',end)}
 $('stage').addEventListener('click',e=>{
- const ov=e.target.closest('[data-ov]');if(ov){const j=+ov.dataset.ov,on=onB();if(!S.parts.some(q=>q.ov))S.parts[on[0]].ov=true;const q=S.parts[j];if(q.ov&&onB().length===1)return;q.ov=!q.ov;perf(lastSt,lastCnt);fitStage();return}
+ const ov=e.target.closest('[data-ov]');if(ov&&ov.closest('.ovs').dataset.nc)return;if(ov){const j=+ov.dataset.ov,on=onB();if(!S.parts.some(q=>q.ov))S.parts[on[0]].ov=true;const q=S.parts[j];if(q.ov&&onB().length===1)return;q.ov=!q.ov;perf(lastSt,lastCnt);fitStage();return}
  if(!editing)return;
  const b=e.target.closest('[data-b]');if(!b)return;
  const k=+b.dataset.b,x=+b.dataset.x,y=+b.dataset.y,id=b.dataset.id;
