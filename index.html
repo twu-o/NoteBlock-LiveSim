@@ -341,7 +341,7 @@ body.g-none .bd>.nb.lit::after{display:none}
  <div id="perf"></div>
 </div></section>
 <section class="band" id="rollS"><div class="in brd">
- <div class="tp rs"><div class="tg"><label for="bpm" class="bpmw" aria-label="テンポ"><span class="pfx" aria-hidden="true">テンポ</span><input id="bpm" type="number" min="30" max="300"></label><label for="div" class="nl" aria-label="1マスの長さ"><select id="div"><option value="1">4</option><option value="2">8</option><option value="4">16</option></select></label><label for="meas" class="ts" aria-label="拍子"><span class="pfx" aria-hidden="true">拍子</span><input id="meas" type="number" min="2" max="16"><i aria-hidden="true">/</i><span id="tsDen" aria-hidden="true">4</span></label><label for="len" class="bpmw" aria-label="長さ"><span class="pfx" aria-hidden="true">長さ</span><input id="len" type="number" min="4" max="256"></label></div></div>
+ <div class="tp rs"><div class="tg"><label for="bpm" class="bpmw" aria-label="テンポ"><span class="pfx" aria-hidden="true">テンポ</span><input id="bpm" type="number" min="30" max="300"></label><label for="div" class="nl" aria-label="1マスの長さ"><select id="div"><option value="1">4</option><option value="2">8</option><option value="4">16</option></select></label><label for="meas" class="ts" aria-label="拍子"><span class="pfx" aria-hidden="true">拍子</span><input id="meas" type="number" min="2" max="16"><i aria-hidden="true">/</i><span id="tsDen" aria-hidden="true">4</span></label><label for="len" class="bpmw" aria-label="長さ"><span class="pfx" aria-hidden="true">長さ</span><input id="len" type="number" min="4" max="1024"></label></div></div>
  <p id="err" hidden style="color:#c0392b;font-size:14px;margin:0 0 8px"></p>
  <div class="roll" id="roll"><div class="rin" id="rin"></div></div>
  <div class="chips eo" id="chips"></div>
@@ -391,19 +391,25 @@ function clean(o){
  const parts=o.parts.slice(0,8).map((q,k)=>({n:String(q&&q.n!=null?q.n:'パート').slice(0,20),i:n(q&&q.i,0,15,0),c:/^#[0-9a-f]{6}$/i.test(q&&q.c)?q.c:COLS[k%8],P:cpP(q&&q.P),me:cp(q&&q.me)||undefined}));
  if(!parts.length)parts.push({n:'パート1',i:0,c:COLS[0]});
  const seen=new Set(),x=[];
- for(const a of Array.isArray(o.x)?o.x:[]){if(!Array.isArray(a))continue;const s=n(a[0],0,255,-1),p=n(a[1],0,24,-1),k=n(a[2],0,parts.length-1,-1);if(s<0||p<0||k<0)continue;const key=s+','+p+','+k;if(!seen.has(key)){seen.add(key);x.push([s,p,k])}}
- return {title:String(o.title!=null?o.title:'無題の曲').slice(0,40),bpm:n(o.bpm,30,300,100),div:[1,2,4].includes(+o.div)?+o.div:1,meas:n(o.meas,2,16,4),len:n(o.len,4,256,32),parts,x};
+ for(const a of Array.isArray(o.x)?o.x:[]){if(!Array.isArray(a))continue;const s=n(a[0],0,1023,-1),p=n(a[1],0,24,-1),k=n(a[2],0,parts.length-1,-1);if(s<0||p<0||k<0)continue;const key=s+','+p+','+k;if(!seen.has(key)){seen.add(key);x.push([s,p,k])}}
+ return {title:String(o.title!=null?o.title:'無題の曲').slice(0,40),bpm:n(o.bpm,30,300,100),div:[1,2,4].includes(+o.div)?+o.div:1,meas:n(o.meas,2,16,4),len:n(o.len,4,1024,32),parts,x};
 }
 function load(){try{return clean(JSON.parse(localStorage.getItem('nbscore1')))}catch(e){return null}}
 const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>150)hist.shift()};
 function undo(){const t=hist.pop();if(t){S=JSON.parse(t);active=Math.min(active,S.parts.length-1);render()}}
 const idxOf=(s,p,k)=>S.x.findIndex(a=>a[0]===s&&a[1]===p&&a[2]===k);
-function setNote(s,p,k,on){const i=idxOf(s,p,k);if(on&&i<0){S.x.push([s,p,k]);return true}if(!on&&i>=0){S.x.splice(i,1);return true}return false}
+function setNote(s,p,k,on){XI=null;const i=idxOf(s,p,k);if(on&&i<0){S.x.push([s,p,k]);return true}if(!on&&i>=0){S.x.splice(i,1);return true}return false}
 function blocks(k){return [...new Set(S.x.filter(a=>a[2]===k&&a[0]<S.len).map(a=>a[1]))].sort((a,b)=>a-b)}
 const nm=(k,p)=>{const o=INST[S.parts[k].i][2];if(o==null)return p+'回';const n=42+p+12*o;return NC[n%12]+Math.floor(n/12)};
 const jpn=(k,p)=>{const o=INST[S.parts[k].i][2];return o==null?'':JP[(42+p)%12]};
-function symAt(k,s){if(s<0||s>=S.len)return '';const ps=S.x.filter(a=>a[0]===s&&a[2]===k).map(a=>a[1]).sort((a,b)=>a-b);return ps.map(p=>nm(k,p)).join('+')}
+let XI=null;
+function xi(){if(XI&&XI.x===S.x&&XI.n===S.x.length)return XI;const at=new Map(),st=S.parts.map(()=>new Set());for(const [s,p,k] of S.x){const key=k*4096+s;(at.get(key)||at.set(key,[]).get(key)).push(p);if(st[k])st[k].add(s)}at.forEach(v=>v.sort((a,b)=>a-b));return XI={x:S.x,n:S.x.length,at,st:st.map(v=>[...v].sort((a,b)=>a-b))}}
+const psAt=(k,s)=>xi().at.get(k*4096+s)||[];
+function nextPs(k,st){const a=xi().st[k]||[];let lo=0,hi=a.length;while(lo<hi){const m=lo+hi>>1;if(a[m]<=st)lo=m+1;else hi=m}return lo<a.length&&a[lo]<S.len?psAt(k,a[lo]):[]}
+function symAt(k,s){if(s<0||s>=S.len)return '';return psAt(k,s).map(p=>nm(k,p)).join('+')}
 
+function cellLook(ks,p){let st='',tx='';if(ks){if(ks.length===1){st=`background:${S.parts[ks[0]].c}`;tx=nm(ks[0],p).replace(/\d+回?$/,'')}else{const w=100/ks.length;st='background:linear-gradient(90deg,'+ks.map((k,j)=>`${S.parts[k].c} ${j*w}% ${(j+1)*w}%`).join(',')+')'}}return [st,tx]}
+function paintCell(s,p){const c=$('rin').querySelector(`.c[data-s="${s}"][data-p="${p}"]`);if(!c)return renderGrid();const ks=S.x.filter(a=>a[0]===s&&a[1]===p).map(a=>a[2]);const [st,tx]=cellLook(ks.length?ks:null,p);c.classList.toggle('n',!!ks.length);c.setAttribute('style',st);c.textContent=tx}
 function renderGrid(){
  const L=S.len,idx={};
  for(const [s,p,k] of S.x)if(s<L&&!S.parts[k].hd)(idx[s*32+p]=idx[s*32+p]||[]).push(k);
@@ -414,8 +420,7 @@ function renderGrid(){
   const bk=JP[(42+p)%12].includes('#')?' bk':'';
   h+=`<div class="lab${bk}"><i style="background:${pc(p)}"></i><b>${p}</b><span>${JP[(42+p)%12]}</span></div>`;
   for(let s=0;s<L;s++){
-   const ks=idx[s*32+p];let st='',tx='';
-   if(ks){if(ks.length===1){st=`background:${S.parts[ks[0]].c}`;tx=nm(ks[0],p).replace(/\d+回?$/,'')}else{const w=100/ks.length;st='background:linear-gradient(90deg,'+ks.map((k,j)=>`${S.parts[k].c} ${j*w}% ${(j+1)*w}%`).join(',')+')'}}
+   const ks=idx[s*32+p],[st,tx]=cellLook(ks,p);
    h+=`<div class="c${bk}${lc(s)}${ks?' n':''}" data-s="${s}" data-p="${p}"${st?` style="${st}"`:''}>${tx}</div>`;
   }
  }
@@ -459,7 +464,7 @@ function stage(st,cnt){
  lastSt=st;lastCnt=cnt;
  const ks=filt==='all'?S.parts.map((_,k)=>k).filter(k=>!S.parts[k].hd):[+filt];
  $('stage').innerHTML=ks.map(k=>{
-  const q=S.parts[k],{m,me}=pos(k),at={},lit=new Set(cnt?[]:S.x.filter(a=>a[0]===st&&a[2]===k).map(a=>a[1])),up=(()=>{for(let s=st+1;s<S.len;s++){const ps=S.x.filter(a=>a[0]===s&&a[2]===k).map(a=>a[1]);if(ps.length)return new Set(ps)}return new Set()})();
+  const q=S.parts[k],{m,me}=pos(k),at={},lit=new Set(cnt?[]:psAt(k,st)),up=new Set(nextPs(k,st));
   m.forEach((c,p)=>at[c]=p);let h='';
   for(let y=0;y<9;y++)for(let x=0;x<9;x++){const p=at[x+','+y],d=`data-b="${k}" data-x="${x}" data-y="${y}"`;
    if(p!=null){const j=BM[k].get(p);h+=`<button type="button" class="nb${lit.has(p)?' lit':''}${up.has(p)?' up':''}${isSel(k,p)?' sel':''}" ${d} data-id="${p}" style="--pp:${pc(p)}" title="${nm(k,p)} ${p}回 ${jpn(k,p)}" aria-label="${nm(k,p)} ${p}回"><em>${nm(k,p)}</em></button>`}
@@ -552,11 +557,11 @@ function fitStage(){const st=$('stage');if(!st)return;const n=st.children.length
  let b=0;for(let c=1;c<=n;c++){const r=Math.ceil(n/c),bw=(W-(c-1)*28)/c,bh=H===Infinity?Infinity:(H-(r-1)*22)/r-28;b=Math.max(b,Math.min(bw,bh))}
  const cap=big?96:two?80:52;const fitW=Math.floor((W-4)/10.12),lo=Math.min(38,fitW);st.style.setProperty('--cs',Math.floor(Math.max(lo,Math.min(cap,b/10.12,fitW)))+'px')}
 addEventListener('resize',()=>fitStage());
-function render(){
+function render(keepGrid){
  BM=S.parts.map((_,k)=>{const m=new Map();blocks(k).forEach((p,j)=>m.set(p,j));return m});
  $('title').value=S.title;$('bpm').value=S.bpm;$('div').value=S.div;$('meas').value=S.meas;$('len').value=S.len;$('tsDen').textContent=4*S.div;$('title').readOnly=!editing;for(const id of ['div','meas','len'])$(id).disabled=!editing;
  if(startStep>=S.len)startStep=0;
- renderGrid();renderChips();renderCards();if(!playing)perf(startStep);save();syncDD();fitStage();
+ if(!keepGrid)renderGrid();renderChips();renderCards();if(!playing)perf(startStep);save();syncDD();fitStage();
 }
 
 let ac,master,noise,timer,cur,nextT,countIn,cnt0;
@@ -605,17 +610,17 @@ $('undoB').onclick=()=>{if(editing)undo()};
 $('clrB').onclick=()=>{if(!editing)return;snap();S.x=[];render()};
 $('title').oninput=e=>{if(!editing)return;S.title=e.target.value.slice(0,40);save()};
 const num=(id,key,a,b)=>{$(id).onchange=e=>{const v=Math.round(+e.target.value);if(!Number.isFinite(v)){render();return}snap();S[key]=Math.min(b,Math.max(a,v));render()}};
-num('bpm','bpm',30,300);num('meas','meas',2,16);num('len','len',4,256);
+num('bpm','bpm',30,300);num('meas','meas',2,16);num('len','len',4,1024);
 $('div').onchange=e=>{snap();S.div=+e.target.value;render()};
 $('chips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){active=+b.dataset.k;renderChips()}};
 $('pf').onchange=e=>{filt=e.target.value;if(!playing)perf(startStep);fitStage()};
 {const g=$('guide');try{const v=localStorage.getItem('nbguide2');if(/^[012]$/.test(v))g.value=v}catch(e){}const ap=()=>{document.body.classList.toggle('g-none',g.value==='0');document.body.classList.toggle('g-both',g.value==='2')};ap();g.onchange=()=>{ap();try{localStorage.setItem('nbguide2',g.value)}catch(e){}}}
 $('bigB').onclick=()=>{const b=$('perfS').classList.toggle('big');document.body.classList.toggle('big',b);$('bigB').setAttribute('aria-pressed',b);closeDD();fitStage()};
 let drag=null,ptype='mouse';
-function apply(s,p,on){if(setNote(s,p,active,on)){render();if(on){try{if(AC())voice(S.parts[active].i,p,ac.currentTime+.01)}catch(e){}}}}
+function apply(s,p,on){if(setNote(s,p,active,on)){paintCell(s,p);render(true);if(on){try{if(AC())voice(S.parts[active].i,p,ac.currentTime+.01)}catch(e){}}}}
 $('rin').addEventListener('pointerdown',e=>{
  ptype=e.pointerType;const h=e.target.closest('.hd[data-h]');
- if(h){startStep=+h.dataset.h;renderGrid();if(!playing)perf(startStep);return}
+ if(h){startStep=+h.dataset.h;$('rin').querySelectorAll('.hd.st').forEach(e=>e.classList.remove('st'));h.classList.add('st');if(!playing)perf(startStep);return}
  const c=e.target.closest('.c');if(!editing||!c||e.pointerType!=='mouse'||e.button!==0)return;
  e.preventDefault();const s=+c.dataset.s,p=+c.dataset.p;snap();drag={on:idxOf(s,p,active)<0,last:s+','+p};apply(s,p,drag.on);
 });
