@@ -181,7 +181,8 @@ body.pk-drag,body.pk-drag *{cursor:grabbing!important}
 .rg>.hd:not(.lab){text-align:center}
 .seqt:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--metal) 20%,transparent)}
 .under{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
-.under .mute{margin-left:auto}
+.under .eye{margin-left:auto}
+.under .eye+.mute{margin-left:6px}
 .mute{flex:none;width:36px;height:36px;min-height:0;padding:0;display:grid;place-items:center}
 .mute svg{width:22px;height:22px}
 .mute[aria-pressed="true"]{background:var(--metal);border-color:var(--metal);color:var(--board)}
@@ -405,7 +406,7 @@ function symAt(k,s){if(s<0||s>=S.len)return '';const ps=S.x.filter(a=>a[0]===s&&
 
 function renderGrid(){
  const L=S.len,idx={};
- for(const [s,p,k] of S.x)if(s<L)(idx[s*32+p]=idx[s*32+p]||[]).push(k);
+ for(const [s,p,k] of S.x)if(s<L&&!S.parts[k].hd)(idx[s*32+p]=idx[s*32+p]||[]).push(k);
  const lc=s=>s%S.meas===0?' ms':s%S.div===0?' bt':'';
  let h=`<div class="rg" style="grid-template-columns:var(--lw) repeat(${L},var(--cw))"><div class="lab hd" style="cursor:default">音階</div>`;
  for(let s=0;s<L;s++)h+=`<div class="hd${lc(s)}${s===startStep?' st':''}" data-h="${s}" title="${s+1}マス目から再生">${s%S.meas===0?s/S.meas+1:''}</div>`;
@@ -422,8 +423,8 @@ function renderGrid(){
 }
 function renderChips(){
  $('chips').innerHTML=''+S.parts.map((q,k)=>`<button type="button" class="chip${k===active?' on':''}" data-k="${k}" style="--pc:${q.c}"><i></i>${esc(q.n)}<small style="font-weight:400;color:var(--mut)">${INST[q.i][0]}</small></button>`).join('');
- const f=$('pf');f.innerHTML='<option value="all">全パート</option>'+S.parts.map((q,k)=>`<option value="${k}">${esc(q.n)}</option>`).join('');
- if(filt!=='all'&&+filt>=S.parts.length)filt='all';f.value=filt;
+ const f=$('pf');f.innerHTML='<option value="all">全パート</option>'+S.parts.map((q,k)=>q.hd?'':`<option value="${k}">${esc(q.n)}</option>`).join('');
+ if(filt!=='all'&&(+filt>=S.parts.length||S.parts[+filt].hd))filt='all';f.value=filt;
 }
 function seqParse(k,txt){
  const M=S.meas,notes=[];let pos=0;
@@ -456,7 +457,7 @@ function pos(k){
 const isSel=(k,id)=>sel&&sel.k===k&&String(sel.id)===String(id);
 function stage(st,cnt){
  lastSt=st;lastCnt=cnt;
- const ks=filt==='all'?S.parts.map((_,k)=>k):[+filt];
+ const ks=filt==='all'?S.parts.map((_,k)=>k).filter(k=>!S.parts[k].hd):[+filt];
  $('stage').innerHTML=ks.map(k=>{
   const q=S.parts[k],{m,me}=pos(k),at={},lit=new Set(cnt?[]:S.x.filter(a=>a[0]===st&&a[2]===k).map(a=>a[1])),up=(()=>{for(let s=st+1;s<S.len;s++){const ps=S.x.filter(a=>a[0]===s&&a[2]===k).map(a=>a[1]);if(ps.length)return new Set(ps)}return new Set()})();
   m.forEach((c,p)=>at[c]=p);let h='';
@@ -494,14 +495,14 @@ function renderCards(){
  $('cards').innerHTML=S.parts.map((q,k)=>{
   const bl=blocks(k),opts=INST.map((I,i)=>`<option value="${i}"${i===q.i?' selected':''}>${I[0]}</option>`).join('');
   return `<article class="card${q.mu?' muted':''}" style="--pc:${q.c}" data-k="${k}"><div class="chd"><button type="button" class="csw" data-cp="${k}"${editing?'':' disabled'} aria-label="色" aria-haspopup="listbox" aria-expanded="false" id="pc${k}"><i style="background:${q.c}"></i></button><input type="text" data-f="n"${editing?'':' disabled'} value="${esc(q.n)}" aria-label="パート名" id="pn${k}" maxlength="20"><select data-f="i"${editing?'':' disabled'} aria-label="楽器" id="pi${k}">${opts}</select>${S.parts.length>1?`<button type="button" class="del eo" data-del="${k}" aria-label="パートを削除"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`:''}</div>
-  <div class="under"><span>下：<b>${INST[q.i][1]}</b></span><button type="button" class="mute" data-mute="${k}" aria-pressed="${!!q.mu}" aria-label="ミュート" title="ミュート"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(${q.mu?-1.5:-1} 0)"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${q.mu?'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'}</g></svg></button></div>
+  <div class="under"><span>下：<b>${INST[q.i][1]}</b></span><button type="button" class="mute eye" data-hide="${k}" aria-pressed="${!!q.hd}" aria-label="非表示" title="非表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/>${q.hd?'<path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':''}</svg></button><button type="button" class="mute" data-mute="${k}" aria-pressed="${!!q.mu}" aria-label="ミュート" title="ミュート"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(${q.mu?-1.5:-1} 0)"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${q.mu?'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'}</g></svg></button></div>
   <div class="blks">${bl.length?bl.map(p=>`<span class="blk"><em>${nm(k,p)}</em>${p}回<small>${jpn(k,p)}</small></span>`).join(''):'<span class="none">音なし</span>'}</div>
   <div class="seqw"><button type="button" class="seqc" data-copy="${k}">コピー</button><textarea class="seqt" data-seq="${k}" spellcheck="false" autocomplete="off" aria-label="叩く順" rows="${Math.ceil(Math.ceil(S.len/S.meas)/4)}"${editing?'':' readonly'}>${esc(seqText(k))}</textarea></div></article>`}).join('');
  if(keep){const t=document.querySelector(`.seqt[data-seq="${keep.k}"]`);if(t){t.value=keep.v;t.classList.toggle('bad',keep.bad);t.focus();t.setSelectionRange(keep.a,keep.b)}}
 }
 function perf(st,cnt){
  stage(st,cnt);
- const ks=filt==='all'?S.parts.map((_,k)=>k):[+filt];
+ const ks=filt==='all'?S.parts.map((_,k)=>k).filter(k=>!S.parts[k].hd):[+filt];
  let h='';
  h+=ks.map(k=>{const q=S.parts[k],cur=cnt?'':symAt(k,st);let nx='';for(let j=1;j<=8;j++){const s=st+j;nx+=`<span class="${s%S.meas===0&&s<S.len?'ms':''}">${s<S.len?(symAt(k,s)||'・'):''}</span>`}
   return `<div class="pr${q.mu?' muted':''}" data-pk="${k}" style="--pc:${q.c}"><div class="pn mv"><i class="grip" aria-hidden="true"></i><b>${esc(q.n)}</b><small>${INST[q.i][0]}</small></div><div class="cur${cur?' on':''}">${cur||'・'}</div><div class="nx">${nx}</div></div>`}).join('');
@@ -636,6 +637,7 @@ $('cards').addEventListener('click',e=>{const cp=e.target.closest('[data-cp]');i
  const d=e.target.closest('[data-del]'),c=e.target.closest('[data-copy]');
  if(d&&editing){const k=+d.dataset.del;snap();S.parts.splice(k,1);S.x=S.x.filter(a=>a[2]!==k).map(a=>[a[0],a[1],a[2]>k?a[2]-1:a[2]]);active=Math.min(active,S.parts.length-1);render()}
  if(c)copy(seqText(+c.dataset.copy),c)
+ const hd=e.target.closest('[data-hide]');if(hd){const q=S.parts[+hd.dataset.hide];q.hd=!q.hd;renderGrid();renderChips();renderCards();syncDD();perf(playing?lastSt:startStep,playing?lastCnt:0);fitStage();return}
  const mu=e.target.closest('[data-mute]');if(mu){const q=S.parts[+mu.dataset.mute];q.mu=!q.mu;renderCards();if(!playing)perf(startStep)}
 });
 $('addP').onclick=()=>{if(!editing||S.parts.length>=8)return;snap();const used=S.parts.map(q=>q.c);S.parts.push({n:'パート'+(S.parts.length+1),i:0,c:COLS.find(c=>!used.includes(c))||COLS[0]});active=S.parts.length-1;render()};
