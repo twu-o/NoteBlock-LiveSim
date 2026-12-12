@@ -74,6 +74,13 @@ body.big .duo{display:block!important}
 body.big #rollS,body.big .duo~section{display:none}
 #perfS.big .cur{height:110px;font-size:52px}
 .pz{flex:none;display:grid;gap:8px;justify-items:center}
+.bd>.ov{position:relative;z-index:1;pointer-events:none;border-radius:calc(var(--cs,38px)*.18);font:700 calc(var(--cs,38px)*.3)/1 Consolas,"Noto Sans JP",monospace;color:#fff;transform:scale(.8);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.bd>.ov.lit{transform:scale(.8) translateY(-4px);z-index:2}
+.ovs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+.ovc{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;font-size:13px;font-weight:500;color:var(--mut);background:transparent;border:1px solid var(--edge);border-radius:999px}
+.ovc i{width:9px;height:9px;border-radius:50%;background:var(--pc);opacity:.45}
+.ovc[aria-pressed="true"]{color:var(--txt);border-color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent)}
+.ovc[aria-pressed="true"] i{opacity:1}
 .bd>button{min-height:0;padding:0;border:0;position:relative;transition:transform .08s}
 .bd>button:hover{transform:none}
 .bd>.ec:hover{background:color-mix(in srgb,var(--pc) 18%,var(--padTop))}
@@ -401,6 +408,9 @@ function setNote(s,p,k,on){const i=idxOf(s,p,k);if(on&&i<0){S.x.push([s,p,k]);re
 function blocks(k){return [...new Set(S.x.filter(a=>a[2]===k&&a[0]<S.len).map(a=>a[1]))].sort((a,b)=>a-b)}
 const nm=(k,p)=>{const o=INST[S.parts[k].i][2];if(o==null)return p+'回';const n=42+p+12*o;return NC[n%12]+Math.floor(n/12)};
 const jpn=(k,p)=>{const o=INST[S.parts[k].i][2];return o==null?'':JP[(42+p)%12]};
+const psAt=(k,s)=>S.x.filter(a=>a[0]===s&&a[2]===k).map(a=>a[1]);
+function nextPs(k,st){for(let s=st+1;s<S.len;s++){const ps=psAt(k,s);if(ps.length)return ps}return []}
+const oneBoard=()=>matchMedia('(min-width:1000px)').matches&&!document.body.classList.contains('big');
 function symAt(k,s){if(s<0||s>=S.len)return '';const ps=S.x.filter(a=>a[0]===s&&a[2]===k).map(a=>a[1]).sort((a,b)=>a-b);return ps.map(p=>nm(k,p)).join('+')}
 
 function renderGrid(){
@@ -456,17 +466,21 @@ function pos(k){
 const isSel=(k,id)=>sel&&sel.k===k&&String(sel.id)===String(id);
 function stage(st,cnt){
  lastSt=st;lastCnt=cnt;
- const ks=filt==='all'?S.parts.map((_,k)=>k):[+filt];
+ const one=oneBoard(),ks=one?[filt==='all'?0:+filt]:filt==='all'?S.parts.map((_,k)=>k):[+filt];
  $('stage').innerHTML=ks.map(k=>{
   const q=S.parts[k],{m,me}=pos(k),at={},lit=new Set(cnt?[]:S.x.filter(a=>a[0]===st&&a[2]===k).map(a=>a[1])),up=(()=>{for(let s=st+1;s<S.len;s++){const ps=S.x.filter(a=>a[0]===s&&a[2]===k).map(a=>a[1]);if(ps.length)return new Set(ps)}return new Set()})();
   m.forEach((c,p)=>at[c]=p);let h='';
   for(let y=0;y<9;y++)for(let x=0;x<9;x++){const p=at[x+','+y],d=`data-b="${k}" data-x="${x}" data-y="${y}"`;
-   if(p!=null){const j=BM[k].get(p);h+=`<button type="button" class="nb${lit.has(p)?' lit':''}${up.has(p)?' up':''}${isSel(k,p)?' sel':''}" ${d} data-id="${p}" style="--pp:${pc(p)}" title="${nm(k,p)} ${p}回 ${jpn(k,p)}" aria-label="${nm(k,p)} ${p}回"><em>${nm(k,p)}</em></button>`}
-   else if(me[0]===x&&me[1]===y)h+=`<button type="button" class="mc${isSel(k,'me')?' sel':''}" ${d} data-id="me" title="立つ位置" aria-label="立つ位置"></button>`;
-   else h+=`<button type="button" class="ec" ${d} aria-label="空きマス 横${x+1} 縦${y+1}"></button>`}
-  return `<div class="pz" data-pk="${k}" style="--pc:${q.c}"><div class="bd">${h}</div><div class="base mv"><i class="grip" aria-hidden="true"></i><b>${esc(q.n)}</b> ${INST[q.i][0]}</div></div>`}).join('');
+   const ga=`grid-area:${y+1}/${x+1}`;
+   if(p!=null){const j=BM[k].get(p);h+=`<button type="button" class="nb${lit.has(p)?' lit':''}${up.has(p)?' up':''}${isSel(k,p)?' sel':''}" ${d} data-id="${p}" style="--pp:${pc(p)};${ga}" title="${nm(k,p)} ${p}回 ${jpn(k,p)}" aria-label="${nm(k,p)} ${p}回"><em>${nm(k,p)}</em></button>`}
+   else if(me[0]===x&&me[1]===y)h+=`<button type="button" class="mc${isSel(k,'me')?' sel':''}" ${d} data-id="me" style="${ga}" title="立つ位置" aria-label="立つ位置"></button>`;
+   else h+=`<button type="button" class="ec" ${d} style="${ga}" aria-label="空きマス 横${x+1} 縦${y+1}"></button>`}
+  if(one)S.parts.forEach((o,j)=>{if(j===k||!o.ov)return;const P=pos(j).m,L=new Set(cnt?[]:psAt(j,st)),U=new Set(nextPs(j,st));P.forEach((c,p)=>{h+=`<span class="nb ov${L.has(p)?' lit':''}${U.has(p)?' up':''}" style="--pc:${o.c};--pp:${pc(p)};grid-area:${c[1]+1}/${c[0]+1}" aria-hidden="true"><em>${nm(j,p)}</em></span>`})});
+  const ovs=one&&S.parts.length>1?`<div class="ovs" role="group" aria-label="重ねて表示">${S.parts.map((o,j)=>j===k?'':`<button type="button" class="ovc" data-ov="${j}" aria-pressed="${!!o.ov}" style="--pc:${o.c}"><i></i>${esc(o.n)}</button>`).join('')}</div>`:'';
+  return `<div class="pz" data-pk="${k}" style="--pc:${q.c}"><div class="bd">${h}</div><div class="base mv"><i class="grip" aria-hidden="true"></i><b>${esc(q.n)}</b> ${INST[q.i][0]}</div>${ovs}</div>`}).join('');
 }
 $('stage').addEventListener('click',e=>{
+ const ov=e.target.closest('[data-ov]');if(ov){const o=S.parts[+ov.dataset.ov];o.ov=!o.ov;stage(lastSt,lastCnt);return}
  if(!editing)return;
  const b=e.target.closest('[data-b]');if(!b)return;
  const k=+b.dataset.b,x=+b.dataset.x,y=+b.dataset.y,id=b.dataset.id;
@@ -609,7 +623,8 @@ $('div').onchange=e=>{snap();S.div=+e.target.value;render()};
 $('chips').onclick=e=>{const b=e.target.closest('[data-k]');if(b){active=+b.dataset.k;renderChips()}};
 $('pf').onchange=e=>{filt=e.target.value;if(!playing)perf(startStep);fitStage()};
 {const g=$('guide');try{const v=localStorage.getItem('nbguide2');if(/^[012]$/.test(v))g.value=v}catch(e){}const ap=()=>{document.body.classList.toggle('g-none',g.value==='0');document.body.classList.toggle('g-both',g.value==='2')};ap();g.onchange=()=>{ap();try{localStorage.setItem('nbguide2',g.value)}catch(e){}}}
-$('bigB').onclick=()=>{const b=$('perfS').classList.toggle('big');document.body.classList.toggle('big',b);$('bigB').setAttribute('aria-pressed',b);closeDD();fitStage()};
+$('bigB').onclick=()=>{const b=$('perfS').classList.toggle('big');document.body.classList.toggle('big',b);$('bigB').setAttribute('aria-pressed',b);closeDD();stage(lastSt,lastCnt);fitStage()};
+matchMedia('(min-width:1000px)').addEventListener('change',()=>{stage(lastSt,lastCnt);fitStage()});
 let drag=null,ptype='mouse';
 function apply(s,p,on){if(setNote(s,p,active,on)){render();if(on){try{if(AC())voice(S.parts[active].i,p,ac.currentTime+.01)}catch(e){}}}}
 $('rin').addEventListener('pointerdown',e=>{
