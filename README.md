@@ -2,7 +2,9 @@
 
 音符ブロック演奏シミュレーター
 
-**演奏用の音符ブロックの配置を、ブラウザ上で簡単にシミュレーション。演奏中のガイド表示機能や共有機能も。**
+**演奏用の音符ブロックの配置をブラウザ上で簡単にシミュレーション<br>
+演奏中のガイド表示機能や共有機能も<br>
+Minecraftの音符ブロック演奏に**
 
 Minecraft の音符ブロックを何人かで合奏するための譜面エディタです。
 パートごとの配置図でブロックの並べ方を組み替えて、そのまま演奏を再生して確かめられます。
@@ -36,6 +38,15 @@ https://twu-o.github.io/NoteBlock-LiveSim/
 5. 「エクスポート」で共有コードをテキストファイルに保存するか、コード欄の「コピー」でコピーして仲間に送ります。受け取った人はコードを貼り付けて「インポート」で読み込めます。
 
 編集内容はブラウザ（localStorage）に自動で保存されます。
+
+## サンプル曲
+
+「きらきら星」の共有コードです（4パート：メロディ・ベース・ドラム・ハイハット）。
+下のコードをコピーして、ページ下の入力欄に貼り付け、「インポート」を押すと読み込めます。
+
+```
+NB1:TZI9bttAEEbvMm6n2PkhtdqrCCroSAYE2IYRC0EAQ0W0ReIiSJtUseE0KXKAALnNAjlHQM7OxA358PHj290hH-B4OF7voUD78LmdH-369-t3QLi8u4FCKSHsDu-gEMLNfrqHogjX-1somhHuprfHeyibB7idHfW51V-tfmznF0A4QEkIb6DAxT4NIhOc0IvfWv3Tzr-tRb3FV6urXX7Vemz1Z6tP1uLe2q2ngfRV60s7_5ivtbb6yboaxknGSzhtEd5D2WwSjpi2uKF-ZyRZQBwUaVhgcBj9UUaiBdYOlJCSEQUxZgNxUF81VLQKCiuFlkPLoWXXsvqrPASN8eoqKMeraydJXSLctyTiEFoJrYw-A1kF5ZhU8qWUgtiXUgnSvqgODmNfdP4ctHwGu-vsoWXmFmQPyKu0fDLysZKNtUPUOcxRZ6_bsMhGZJEkb4lvRbwuURev28nJztsjdYP6bhImZPvHGGU5nQWjB7kH829kCbFHGtHoUfaIQx1udjmHnV0voRfXS-jF9RJ6db3-37rrteu3p38
+```
 
 ## 外部リソース
 
