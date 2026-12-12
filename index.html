@@ -277,7 +277,10 @@ header .tp .ck input,#themeB .kn,#bigB .kn{position:absolute;left:16px;top:50%;t
 .ddm button[aria-selected]::before{position:absolute;left:8px;top:50%;margin:-3px 0 0}
 body.editing .card .del{position:absolute;top:-12px;right:-12px;width:24px;height:24px;min-height:0;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--toolBg);z-index:3}
 body.editing .card .del:hover{color:#c0392b;border-color:#c0392b}
-.cur{border-color:var(--pc);box-shadow:inset 0 0 0 2px var(--pc)}
+.cur.on{box-shadow:0 0 0 3px var(--pp,var(--pc))}
+.nx span.up{box-shadow:0 0 0 3px var(--upc,var(--txt))}
+body:not(.g-both) .nx span.up{box-shadow:none}
+body.g-none .cur.on{box-shadow:none}
 .under>span{font-family:"Noto Sans JP","Yu Gothic UI",sans-serif}
 label[for=div] .dd{font:400 16px Consolas,monospace;gap:0;position:relative}
 label[for=div] .dd::after{position:absolute;right:12px;top:50%;margin:-6px 0 0}
@@ -547,11 +550,11 @@ function perf(st,cnt){
  const ks=filt==='all'?S.parts.map((_,k)=>k).filter(k=>!S.parts[k].hd):[+filt];
  let h='';
  if(oneBoard()){const on=onB(),q0=S.parts[on[0]],cell=s=>on.map(k=>{const t=symAt(k,s);return t?`<i style="--pc:${S.parts[k].c}">${t}</i>`:''}).join('');
-  const cur=cnt?'':cell(st);let nx='';for(let j=1;j<=8;j++){const s=st+j;nx+=`<span class="${s%S.meas===0&&s<S.len?'ms':''}">${s<S.len?(cell(s)||'・'):''}</span>`}
-  $('perf').innerHTML=`<div class="pr mg" style="--pc:${q0.c}"><div class="cur${cur?' on':''}">${cur||'・'}</div><div class="nx">${nx}</div></div>`;
+  const cur=cnt?'':cell(st),pp=cnt?'':(on.map(k=>psAt(k,st)[0]).find(p=>p!=null));let nx='',up=0;for(let j=1;j<=8;j++){const s=st+j,t=s<S.len?cell(s):'';if(t&&!up)up=j;nx+=`<span class="${s%S.meas===0&&s<S.len?'ms':''}${up===j?' up':''}">${s<S.len?(t||'・'):''}</span>`}
+  $('perf').innerHTML=`<div class="pr mg" style="--pc:${q0.c}"><div class="cur${cur?' on':''}"${pp!=null&&cur?` style="--pp:${pc(pp)}"`:''}>${cur||'・'}</div><div class="nx">${nx}</div></div>`;
   $('clk').textContent=cnt?'COUNT '+cnt:(st+1)+'/'+S.len;progTo(st,cnt);return}
- h+=ks.map(k=>{const q=S.parts[k],cur=cnt?'':symAt(k,st);let nx='';for(let j=1;j<=8;j++){const s=st+j;nx+=`<span class="${s%S.meas===0&&s<S.len?'ms':''}">${s<S.len?(symAt(k,s)||'・'):''}</span>`}
-  return `<div class="pr${q.mu?' muted':''}" data-pk="${k}" style="--pc:${q.c}"><div class="pn mv"><i class="grip" aria-hidden="true"></i><b>${esc(q.n)}</b><small>${INST[q.i][0]}</small></div><div class="cur${cur?' on':''}">${cur||'・'}</div><div class="nx">${nx}</div></div>`}).join('');
+ h+=ks.map(k=>{const q=S.parts[k],cur=cnt?'':symAt(k,st),pp=cur?pc(psAt(k,st)[0]):'';let nx='',up=0;for(let j=1;j<=8;j++){const s=st+j,t=s<S.len?symAt(k,s):'';if(t&&!up)up=j;nx+=`<span class="${s%S.meas===0&&s<S.len?'ms':''}${up===j?' up':''}">${s<S.len?(t||'・'):''}</span>`}
+  return `<div class="pr${q.mu?' muted':''}" data-pk="${k}" style="--pc:${q.c}"><div class="pn mv"><i class="grip" aria-hidden="true"></i><b>${esc(q.n)}</b><small>${INST[q.i][0]}</small></div><div class="cur${cur?' on':''}"${pp?` style="--pp:${pp}"`:''}>${cur||'・'}</div><div class="nx">${nx}</div></div>`}).join('');
  $('perf').innerHTML=h;
  $('clk').textContent=cnt?'COUNT '+cnt:(st+1)+'/'+S.len;progTo(st,cnt);
 }
