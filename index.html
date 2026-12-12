@@ -238,6 +238,7 @@ label[for=div] .dd::before{content:"1マス";font:400 13px "Noto Sans JP",sans-s
 .sh textarea{width:100%;min-height:220px;padding:16px;font-size:14px;line-height:1.5;resize:vertical;display:block}
 #rollS .tp.rs{margin-bottom:16px}
 .sh .row{margin-top:16px}
+#note{flex:1 1 8em;min-width:0;padding:0 12px}
 header .tp .ck,#themeB,#bigB{position:relative;justify-content:center;padding-right:16px}
 header .tp .ck{width:120px;padding-left:42px}
 #themeB,#bigB{width:140px;padding-left:46px}
@@ -356,7 +357,7 @@ body.g-none .bd>.nb.lit::after{display:none}
 <section class="band"><div class="in brd">
  <div class="sh">
   <div><label for="out" class="sr">共有コード</label><div class="seqw"><button type="button" class="seqc" id="cpOut">コピー</button><textarea id="out" readonly></textarea></div>
-   <div class="row"><button id="cpAll" class="pri" type="button">エクスポート</button></div></div>
+   <div class="row"><button id="cpAll" class="pri" type="button">エクスポート</button><input id="note" type="text" placeholder="説明" aria-label="ファイル名に付ける説明" maxlength="40" autocomplete="off"></div></div>
   <div><label for="inp" class="sr">読み込むコード</label><textarea id="inp" placeholder="NB1:…"></textarea>
    <div class="row"><button id="impB" class="pri" type="button">インポート</button><p id="msg" role="status"></p></div></div>
  </div>
@@ -652,7 +653,7 @@ function copy(txt,btn){
  try{navigator.clipboard.writeText(txt).then(()=>done('コピーしました'),fb)}catch(e){fb()}
 }
 $('cpAll').onclick=e=>{const b=e.currentTarget,o=b.textContent;
- const name=(String(S.title||'譜面').replace(/[\\/:*?"<>|\n\r\t]+/g,' ').trim()||'譜面')+'.txt';
+ const fn=v=>String(v||'').replace(/[\\/:*?"<>|\n\r\t]+/g,' ').trim(),t=fn(S.title)||'譜面',d=fn($('note').value),name='NBLS-'+t+(d?'_'+d:'')+'.txt';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([CODE+'\n'],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);b.textContent='保存しました';setTimeout(()=>b.textContent=o,1600)};
 $('impB').onclick=async()=>{
  const m=$('inp').value.match(/NB[01]:[A-Za-z0-9_-]+/),msg=$('msg');
