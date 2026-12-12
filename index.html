@@ -370,7 +370,7 @@ body.g-none .bd>.nb.lit::after{display:none}
 window.addEventListener('error',e=>{const m=document.getElementById('err');if(m){m.hidden=false;m.textContent='エラー: '+(e.message||'')}});
 const INST=[['ハープ','土・草など',0,'tri',.9],['ベース','木材',-2,'tri',.6],['バスドラム','石',0,'kick'],['スネア','砂・砂利',0,'snare'],['ハイハット','ガラス・シーランタン',0,'hat'],['ベル','金ブロック',2,'sine',1.4],['フルート','粘土',1,'sine',.5],['チャイム','氷塊',2,'sine',1.6],['ギター','羊毛',-1,'saw',.5],['シロフォン','骨ブロック',2,'sine',.3],['鉄琴','鉄ブロック',0,'sine',.8],['カウベル','ソウルサンド',1,'square',.3],['ディジュリドゥ','カボチャ',-2,'saw',.8],['ビット','エメラルドブロック',0,'square',.5],['バンジョー','干し草の俵',0,'saw',.4],['プリング','グロウストーン',0,'tri',1.2]];
 const NC=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],JP=['ド','ド#','レ','レ#','ミ','ファ','ファ#','ソ','ソ#','ラ','ラ#','シ'];
-const COLS=['#e0533a','#2f7fd8','#d9a514','#2fa36b','#9b4fd1','#e07a1f','#d64f9a','#2aa7b8'];
+const COLS=['#e0533a','#2f7fd8','#d9a514','#2fa36b','#9b4fd1','#e07a1f','#d64f9a','#2aa7b8','#8db82a','#4b5bd6','#8a6a4f','#6b6b6b'],MAXP=12;
 const PAL=['#e0533a','#e07a1f','#d9a514','#8db82a','#2fa36b','#2aa7b8','#2f7fd8','#4b5bd6','#9b4fd1','#d64f9a','#8a6a4f','#6b6b6b'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -390,7 +390,7 @@ const cpP=P=>{if(!P||typeof P!=='object')return undefined;const o={};for(const [
 function clean(o){
  if(!o||typeof o!=='object'||!Array.isArray(o.parts))return null;
  const n=(v,a,b,d)=>{v=Math.round(+v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
- const parts=o.parts.slice(0,8).map((q,k)=>({n:String(q&&q.n!=null?q.n:'パート').slice(0,20),i:n(q&&q.i,0,15,0),c:/^#[0-9a-f]{6}$/i.test(q&&q.c)?q.c:COLS[k%8],P:cpP(q&&q.P),me:cp(q&&q.me)||undefined}));
+ const parts=o.parts.slice(0,MAXP).map((q,k)=>({n:String(q&&q.n!=null?q.n:'パート').slice(0,20),i:n(q&&q.i,0,15,0),c:/^#[0-9a-f]{6}$/i.test(q&&q.c)?q.c:COLS[k%COLS.length],P:cpP(q&&q.P),me:cp(q&&q.me)||undefined}));
  if(!parts.length)parts.push({n:'パート1',i:0,c:COLS[0]});
  const seen=new Set(),x=[];
  for(const a of Array.isArray(o.x)?o.x:[]){if(!Array.isArray(a))continue;const s=n(a[0],0,1023,-1),p=n(a[1],0,24,-1),k=n(a[2],0,parts.length-1,-1);if(s<0||p<0||k<0)continue;const key=s+','+p+','+k;if(!seen.has(key)){seen.add(key);x.push([s,p,k])}}
@@ -647,7 +647,7 @@ $('cards').addEventListener('click',e=>{const cp=e.target.closest('[data-cp]');i
  const hd=e.target.closest('[data-hide]');if(hd){const q=S.parts[+hd.dataset.hide];q.hd=!q.hd;renderGrid();renderChips();renderCards();syncDD();perf(playing?lastSt:startStep,playing?lastCnt:0);fitStage();return}
  const mu=e.target.closest('[data-mute]');if(mu){const q=S.parts[+mu.dataset.mute];q.mu=!q.mu;renderCards();if(!playing)perf(startStep)}
 });
-$('addP').onclick=()=>{if(!editing||S.parts.length>=8)return;snap();const used=S.parts.map(q=>q.c);S.parts.push({n:'パート'+(S.parts.length+1),i:0,c:COLS.find(c=>!used.includes(c))||COLS[0]});active=S.parts.length-1;render()};
+$('addP').onclick=()=>{if(!editing||S.parts.length>=MAXP)return;snap();const used=S.parts.map(q=>q.c);S.parts.push({n:'パート'+(S.parts.length+1),i:0,c:COLS.find(c=>!used.includes(c))||COLS[0]});active=S.parts.length-1;render()};
 function copy(txt,btn){
  const o=btn.textContent,done=m=>{btn.textContent=m;setTimeout(()=>btn.textContent=o,1600)};
  const fb=()=>{const t=$('out');t.value=txt;t.focus();t.select();done('選択しました')};
