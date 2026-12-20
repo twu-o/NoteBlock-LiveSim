@@ -413,7 +413,7 @@ body.g-none .bd>.nb.lit::after{display:none}
 window.addEventListener('error',e=>{const m=document.getElementById('err');if(m){m.hidden=false;m.textContent='エラー: '+(e.message||'')}});
 const INST=[['ハープ','土・草など',0,'tri',.9],['ベース','木材',-2,'tri',.6],['バスドラム','石',0,'kick'],['スネア','砂・砂利',0,'snare'],['ハイハット','ガラス・シーランタン',0,'hat'],['ベル','金ブロック',2,'sine',1.4],['フルート','粘土',1,'sine',.5],['チャイム','氷塊',2,'sine',1.6],['ギター','羊毛',-1,'saw',.5],['シロフォン','骨ブロック',2,'sine',.3],['鉄琴','鉄ブロック',0,'sine',.8],['カウベル','ソウルサンド',1,'square',.3],['ディジュリドゥ','カボチャ',-2,'saw',.8],['ビット','エメラルドブロック',0,'square',.5],['バンジョー','干し草の俵',0,'saw',.4],['プリング','グロウストーン',0,'tri',1.2]];
 const NC=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],JP=['ド','ド#','レ','レ#','ミ','ファ','ファ#','ソ','ソ#','ラ','ラ#','シ'];
-const COLS=['#e0533a','#2f7fd8','#d9a514','#2fa36b','#9b4fd1','#e07a1f','#d64f9a','#2aa7b8','#8db82a','#4b5bd6','#8a6a4f','#6b6b6b'],MAXP=12;
+const COLS=['#e0533a','#2f7fd8','#d9a514','#2fa36b','#9b4fd1','#e07a1f','#d64f9a','#2aa7b8','#8db82a','#4b5bd6','#8a6a4f','#6b6b6b','#5fb3e8','#e8768a','#7a8f2a','#3d4f7c'],MAXP=16;
 const PAL=['#e0533a','#e07a1f','#d9a514','#8db82a','#2fa36b','#2aa7b8','#2f7fd8','#4b5bd6','#9b4fd1','#d64f9a','#8a6a4f','#6b6b6b'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
