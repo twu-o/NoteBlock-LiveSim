@@ -148,7 +148,8 @@ body:not(.editing) .bd>.ec:hover{background:var(--padTop)}
 .head{gap:8px}
 .screen{flex-wrap:wrap;padding:8px 16px;gap:8px}
 .clk{justify-items:start}}
-@media(prefers-reduced-motion:reduce){.cur.on,.nb.lit::after{animation:none}
+@keyframes fade{from{opacity:1}to{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.cur.on,.nb.lit::after{animation:none}.nb.lit::after{animation:fade .5s ease-out forwards}button,.bd>button,.kn::before{transition:none}button:hover,.ddm.cpm .sw button:hover,.ddm.cpm .sw button:focus-visible{transform:none}
 .bd>button,button{transition:none}}
 .brd{position:relative;border-radius:18px;padding:clamp(16px,2.4vw,32px);border:1px solid var(--edge);background:var(--board)}
 .screen::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(104deg,rgba(255,255,255,.11) 0 9%,rgba(255,255,255,.035) 22%,transparent 42%);display:none}
