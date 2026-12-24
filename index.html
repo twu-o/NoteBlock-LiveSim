@@ -29,7 +29,7 @@ body{background:var(--page);color:var(--txt);font:16px/1.6 "YakuHanJP","Noto San
 .screen{position:relative;flex:1;display:flex;align-items:center;gap:16px;padding:16px 16px;overflow:hidden}
 .screen>*{position:relative}
 .lbl{flex:1;display:grid;gap:2px}
-#title:focus{outline:none}
+#title:focus{outline:none}#roll:focus-visible{outline:3px solid var(--acc);outline-offset:2px}.screen:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 .clk{display:grid;justify-items:end;gap:2px;font:700 22px/1 Consolas,monospace;white-space:nowrap}
 .tp label{display:grid;font-size:13px;gap:2px;color:var(--mut)}
 .tp input,.tp select,select{height:44px;padding:0 8px}
@@ -173,7 +173,7 @@ select.nsel{position:absolute!important;width:1px!important;height:1px!important
 .dd:disabled::after{visibility:hidden}
 .dd:disabled:hover{border-color:var(--edge)}
 .ddm{position:fixed;z-index:200;max-height:min(60vh,420px);overflow:auto;padding:8px;background:var(--toolBg);border:1px solid var(--edge);border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.14)}
-.ddm button:hover,.ddm button:focus-visible{background:var(--pad);outline:none;border:0}
+.ddm button:hover,.ddm button:focus-visible{background:var(--pad);outline:none;border:0}.ddm button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 .ddm button[aria-selected="true"]{font-weight:700}
 .ddm button[aria-selected="true"]::before{content:""}
 .ddm button[aria-selected="false"]::before{content:"";width:6px}
@@ -212,7 +212,7 @@ body.pk-drag,body.pk-drag *{cursor:grabbing!important}
 .pk-src{opacity:.45}
 .pk-to{outline:2px solid var(--metal);outline-offset:4px;border-radius:12px}
 .rg>.hd:not(.lab){text-align:center}
-.seqt:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--metal) 20%,transparent)}
+.seqt:focus{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--metal) 20%,transparent)}.seqt:focus-visible{box-shadow:0 0 0 3px var(--acc)}
 .under{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}
 .under .eye{margin-left:auto}
 .under .eye+.mute{margin-left:6px}
@@ -235,7 +235,7 @@ body.editing #cards{margin-bottom:16px}
 .tp .ck{display:flex;align-items:center;gap:8px;height:44px;border:1px solid var(--edge);border-radius:8px;background:var(--toolBg);color:var(--txt);cursor:pointer}
 .tp .bpmw{display:flex;align-items:center;height:44px;border:1px solid var(--edge);border-radius:8px;background:var(--toolBg);color:var(--txt);font:700 16px Consolas,"Noto Sans JP",monospace;cursor:text}
 .tp .bpmw input{border:0;background:none;height:42px;font:inherit;font-weight:400}
-.tp .bpmw:focus-within{outline:2px solid var(--metal);outline-offset:1px}
+.tp .bpmw:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 .tp .bpmw input:focus{outline:none}
 #bigB{display:inline-flex;align-items:center;gap:8px}
 #bigB .kn{--ang:-45deg}
@@ -249,7 +249,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .tp .ts{display:flex;align-items:center;height:44px;border:1px solid var(--edge);border-radius:8px;background:var(--toolBg);color:var(--txt);cursor:text}
 .tp .ts input{padding:0;border:0;background:none;font:inherit;-webkit-text-fill-color:currentColor}
 .tp .ts input:focus{outline:none}
-.tp .ts:focus-within{outline:2px solid var(--metal);outline-offset:1px}
+.tp .ts:focus-within{outline:3px solid var(--acc);outline-offset:2px}
 #undoB{width:96px}#clrB{min-width:96px;padding:0 14px}
 #rollS .tp .ts span{width:2.2em;text-align:left}
 #rollS .tp .pfx{font:400 13px "Noto Sans JP",sans-serif;color:var(--mut);flex:none;margin-right:8px}
@@ -310,7 +310,7 @@ label[for=div] .dd:not(:disabled){padding-right:32px}
 .cpm .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
 .ddm.cpm .sw button{min-height:0;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:7px;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .ddm.cpm .sw button::before{display:none}
-.ddm.cpm .sw button:hover,.ddm.cpm .sw button:focus-visible{background:var(--sw);transform:scale(1.12)}
+.ddm.cpm .sw button:hover,.ddm.cpm .sw button:focus-visible{background:var(--sw);transform:scale(1.12)}.ddm.cpm .sw button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ddm.cpm .sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--toolBg),0 0 0 4px var(--txt)}
 .cpm .ft{display:flex;gap:8px;margin-top:12px}
 .ddm.cpm .ft button{flex:1;min-height:40px;width:auto;padding:0 8px;border:1px solid var(--edge);background:var(--toolBg);font-weight:700}
@@ -539,6 +539,7 @@ const isSel=(k,id)=>sel&&sel.k===k&&String(sel.id)===String(id);
 function stage(st,cnt){
  lastSt=st;lastCnt=cnt;
  const one=oneBoard();document.body.classList.toggle('one',one);const ks=one?[onB()[0]]:filt==='all'?S.parts.map((_,k)=>k).filter(k=>!S.parts[k].hd):[+filt];
+ const fa=document.activeElement,fk=fa&&fa.closest&&fa.closest('#stage .bd')?[fa.dataset.b,fa.dataset.x,fa.dataset.y]:null;
  $('stage').innerHTML=ks.map(k=>{
   const q=S.parts[k],L=pos(k),{m,me}=L,pk=pick(k,L),at={},ns=nextStep(k,st),lit=new Set(cnt?[]:pickedCells(k,L,pk,st)),up=new Set(ns<0?[]:pickedCells(k,L,pk,ns));
   m.forEach((c,p)=>at[c]=[p,0]);L.e.forEach((l,p)=>l.forEach((c,i)=>at[c]=[p,i+1]));let h='';
@@ -552,8 +553,14 @@ function stage(st,cnt){
   let sb='';if(editing&&sel&&sel.k===k&&sel.id!=='me'){const [p,i]=String(sel.id).split('.').map(Number),cs=cellsOf(L,p),idx=i||0,here=!cnt&&psAt(k,st).includes(p),cur=pk.get(st*32+p)||0,man=S.x.find(a=>a[0]===st&&a[1]===p&&a[2]===k&&a[3]);
    sb=`<div class="selbar"><b>${nm(k,p)}</b><button type="button" data-act="dup">同じ音のブロックを増やす</button>${idx?'<button type="button" data-act="rm">このブロックを消す</button>':''}${cs.length>1&&here?(cur===idx?`<span>${st+1}マス目はこのブロック${man?'（手で指定）':'（自動）'}</span>`:`<button type="button" data-act="use">${st+1}マス目はこれで叩く</button>`)+(man?'<button type="button" data-act="auto">自動に戻す</button>':''):''}</div>`}
   return `<div class="pz" data-pk="${k}" style="--pc:${q.c}"><div class="bd">${h}</div>${sb}${one?'':`<div class="base mv"><i class="grip" aria-hidden="true"></i><b>${esc(q.n)}</b> ${INST[q.i][0]}</div>`}${ovs}</div>`}).join('');
+ rove(fk);
  ovInit();
 }
+const rv={};
+function rove(fk){const st=$('stage');for(const bd of st.querySelectorAll('.bd')){const bs=[...bd.querySelectorAll('button[data-x]')];if(!bs.length)continue;bs.forEach(b=>b.tabIndex=-1);const r=rv[bs[0].dataset.b];const t=(r&&bs.find(b=>b.dataset.x===r[0]&&b.dataset.y===r[1]))||bd.querySelector('.sel')||bd.querySelector('.nb')||bs[0];t.tabIndex=0}
+ if(fk){const t=st.querySelector(`.bd button[data-b="${fk[0]}"][data-x="${fk[1]}"][data-y="${fk[2]}"]`);if(t){t.tabIndex=0;t.focus({preventScroll:true})}}}
+$('stage').addEventListener('focusin',e=>{const b=e.target.closest('.bd button[data-x]');if(!b)return;rv[b.dataset.b]=[b.dataset.x,b.dataset.y];b.closest('.bd').querySelectorAll('button[data-x]').forEach(o=>o.tabIndex=o===b?0:-1)});
+$('stage').addEventListener('keydown',e=>{const b=e.target.closest('.bd button[data-x]');const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!b||!d)return;e.preventDefault();const x=+b.dataset.x+d[0],y=+b.dataset.y+d[1];const t=b.closest('.bd').querySelector(`button[data-x="${x}"][data-y="${y}"]`);if(t)t.focus()});
 let ovX=0;const ovFade=o=>{o.classList.toggle('fl',o.scrollLeft>2);o.classList.toggle('fr',o.scrollLeft<o.scrollWidth-o.clientWidth-2);o.style.justifyContent=o.scrollWidth>o.clientWidth+1?'flex-start':'center'};
 function ovInit(){const o=document.querySelector('#stage .ovs');if(!o)return;o.scrollLeft=ovX;ovFade(o);
  o.addEventListener('scroll',()=>{ovX=o.scrollLeft;ovFade(o)},{passive:true});
