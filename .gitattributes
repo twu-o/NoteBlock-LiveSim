@@ -1,0 +1,2 @@
+# Keep LF everywhere so AEL hashes match on Windows clones
+* text=auto eol=lf

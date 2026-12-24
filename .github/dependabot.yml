@@ -1,0 +1,29 @@
+# Dependabot: 依存の更新 PR を自動で作る。マージするかは本人が決める。
+# 公開直後の版は避ける（乗っ取られた版を掴まないため）よう cooldown で 7 日待つ。
+version: 2
+updates:
+  # GitHub Actions（SHA 固定のまま、SHA と版のコメントを一緒に上げる）
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+
+  # npm を使うプロジェクトでは、下のコメントを外す
+  # - package-ecosystem: npm
+  #   directory: /
+  #   schedule:
+  #     interval: weekly
+  #   cooldown:
+  #     default-days: 7
+  #   groups:
+  #     minor-and-patch:
+  #       update-types: ["minor", "patch"]
+  #   commit-message:
+  #     prefix: "deps"
