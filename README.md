@@ -31,18 +31,18 @@ https://twu-o.github.io/NoteBlock-LiveSim/
 
 ## 使い方
 
-1. 「編集」を押して編集モードにします。
+1. 「編集する」を押して編集モードにします。
 2. 下のチップで書き込むパートを選び、マス目をクリックして音を置きます。
 3. 配置図でブロックをクリックし、移したいマスをクリックして並べ方を整えます。
-4. 「保存」で編集を終え、▶ で再生して、光るブロックを目で追いながら叩きやすさを確かめます。
-5. 「エクスポート」で共有コードをテキストファイルに保存するか、コード欄の「コピー」でコピーして仲間に送ります。受け取った人はコードを貼り付けて「インポート」で読み込めます。
+4. 「保存する」で編集を終え、▶ で再生して、光るブロックを目で追いながら叩きやすさを確かめます。
+5. 「書き出す」で共有コードをテキストファイルに保存するか、コード欄の「コピーする」でコピーして仲間に送ります。受け取った人はコードを貼り付けて「読み込む」で読み込めます。
 
 編集内容はブラウザ（localStorage）に自動で保存されます。
 
 ## サンプル曲
 
 「きらきら星」の共有コードです（4パート：メロディ・ベース・ドラム・ハイハット）。
-下のコードをコピーして、ページ下の入力欄に貼り付け、「インポート」を押すと読み込めます。
+下のコードをコピーして、ページ下の入力欄に貼り付け、「読み込む」を押すと読み込めます。
 
 ```
 NBLS:TZI9bttAEEbvMm6n2PkhtdqrCCroSAYE2IYRC0EAQ0W0ReIiSJtUseE0KXKAALnNAjlHQM7OxA358PHj290hH-B4OF7voUD78LmdH-369-t3QLi8u4FCKSHsDu-gEMLNfrqHogjX-1somhHuprfHeyibB7idHfW51V-tfmznF0A4QEkIb6DAxT4NIhOc0IvfWv3Tzr-tRb3FV6urXX7Vemz1Z6tP1uLe2q2ngfRV60s7_5ivtbb6yboaxknGSzhtEd5D2WwSjpi2uKF-ZyRZQBwUaVhgcBj9UUaiBdYOlJCSEQUxZgNxUF81VLQKCiuFlkPLoWXXsvqrPASN8eoqKMeraydJXSLctyTiEFoJrYw-A1kF5ZhU8qWUgtiXUgnSvqgODmNfdP4ctHwGu-vsoWXmFmQPyKu0fDLysZKNtUPUOcxRZ6_bsMhGZJEkb4lvRbwuURev28nJztsjdYP6bhImZPvHGGU5nQWjB7kH829kCbFHGtHoUfaIQx1udjmHnV0voRfXS-jF9RJ6db3-37rrteu3p38

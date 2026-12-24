@@ -250,7 +250,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .tp .ts input{padding:0;border:0;background:none;font:inherit;-webkit-text-fill-color:currentColor}
 .tp .ts input:focus{outline:none}
 .tp .ts:focus-within{outline:2px solid var(--metal);outline-offset:1px}
-#undoB,#clrB{width:96px}
+#undoB{width:96px}#clrB{min-width:96px;padding:0 14px}
 #rollS .tp .ts span{width:2.2em;text-align:left}
 #rollS .tp .pfx{font:400 13px "Noto Sans JP",sans-serif;color:var(--mut);flex:none;margin-right:8px}
 #rollS .tp.rs .dd,#rollS .tp.rs .ts,#rollS .tp.rs .bpmw{padding-left:16px;justify-content:flex-start}
@@ -333,6 +333,8 @@ header .tp .tg{display:contents}
 header .tp .ck,#themeB,#bigB{grid-column:span 3;width:auto}
 #themeB,#bigB{order:1}
 #undoB,#clrB,#editB{order:2;grid-column:span 2;width:auto;padding:0 8px}
+#clrB{grid-column:span 4}
+#editB{grid-column:1/-1}
 body:not(.editing) #editB{grid-column:1/-1}
 #rollS .tp.rs .tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
 #rollS .tp.rs .tg>label,#rollS .tp.rs .dd,#rollS .tp.rs .ts,#rollS .tp.rs .bpmw{width:100%}
@@ -375,7 +377,7 @@ body.g-none .bd>.nb.lit::after{display:none}
 <body>
 <header class="band"><div class="in brd">
  <div class="head">
-  <button class="play" id="playB" type="button" aria-label="再生"><i aria-hidden="true"></i></button>
+  <button class="play" id="playB" type="button" aria-label="再生する"><i aria-hidden="true"></i></button>
   <div class="screen"><i class="prog" id="prog" aria-hidden="true"></i>
    <div class="lbl"><label for="title" class="sr">曲名</label><input id="title" autocomplete="off"></div>
    <div class="clk"><b id="clk">1/48</b></div>
@@ -383,7 +385,7 @@ body.g-none .bd>.nb.lit::after{display:none}
  </div>
  <div class="tp">
   <div class="tg"><label class="ck" for="cin"><input id="cin" type="checkbox" checked>カウント</label><label class="ck" for="loop"><input id="loop" type="checkbox">ループ</label></div>
-  <div class="tg tr"><button id="undoB" class="eo" type="button">元に戻す</button><button id="clrB" class="eo" type="button">クリア</button><button id="editB" type="button" aria-pressed="false">編集</button><button id="themeB" type="button"><i class="kn" aria-hidden="true"></i><span id="themeT">ダーク</span></button><button id="bigB" type="button" aria-pressed="false"><i class="kn" aria-hidden="true"></i><span>レイアウト</span></button></div>
+  <div class="tg tr"><button id="undoB" class="eo" type="button">元に戻す</button><button id="clrB" class="eo" type="button">すべて消去する</button><button id="editB" type="button" aria-pressed="false">編集する</button><button id="themeB" type="button"><i class="kn" aria-hidden="true"></i><span id="themeT">ダーク</span></button><button id="bigB" type="button" aria-pressed="false"><i class="kn" aria-hidden="true"></i><span>レイアウト</span></button></div>
  </div>
 </div></header>
 
@@ -408,17 +410,17 @@ body.g-none .bd>.nb.lit::after{display:none}
 
 <section class="band"><div class="in brd">
  <div class="sh">
-  <div><label for="out" class="sr">共有コード</label><div class="seqw"><button type="button" class="seqc" id="cpOut">コピー</button><textarea id="out" readonly></textarea></div>
-   <div class="row"><input id="note" type="text" placeholder="説明" aria-label="ファイル名に付ける説明" maxlength="40" autocomplete="off"><button id="cpAll" class="pri" type="button">エクスポート</button></div></div>
+  <div><label for="out" class="sr">共有コード</label><div class="seqw"><button type="button" class="seqc" id="cpOut">コピーする</button><textarea id="out" readonly></textarea></div>
+   <div class="row"><input id="note" type="text" placeholder="説明" aria-label="ファイル名に付ける説明" maxlength="40" autocomplete="off"><button id="cpAll" class="pri" type="button">書き出す</button></div></div>
   <div><label for="inp" class="sr">読み込むコード</label><textarea id="inp" placeholder="NBLS:…"></textarea>
-   <div class="row end"><p id="msg" role="status"></p><button id="impB" class="pri" type="button">インポート</button></div></div>
+   <div class="row end"><p id="msg" role="status"></p><button id="impB" class="pri" type="button">読み込む</button></div></div>
  </div>
 </div></section>
 
 
 <script>
 {
-window.addEventListener('error',e=>{const m=document.getElementById('err');if(m){m.hidden=false;m.textContent='エラー: '+(e.message||'')}});
+window.addEventListener('error',e=>{const m=document.getElementById('err');if(m){m.hidden=false;m.textContent='うまく動きませんでした。ページを読み込み直してください。'+(e.message?'（'+e.message+'）':'')}});
 const INST=[['ハープ','土・草など',0,'tri',.9],['ベース','木材',-2,'tri',.6],['バスドラム','石',0,'kick'],['スネア','砂・砂利',0,'snare'],['ハイハット','ガラス・シーランタン',0,'hat'],['ベル','金ブロック',2,'sine',1.4],['フルート','粘土',1,'sine',.5],['チャイム','氷塊',2,'sine',1.6],['ギター','羊毛',-1,'saw',.5],['シロフォン','骨ブロック',2,'sine',.3],['鉄琴','鉄ブロック',0,'sine',.8],['カウベル','ソウルサンド',1,'square',.3],['ディジュリドゥ','カボチャ',-2,'saw',.8],['ビット','エメラルドブロック',0,'square',.5],['バンジョー','干し草の俵',0,'saw',.4],['プリング','グロウストーン',0,'tri',1.2]];
 const NC=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],JP=['ド','ド#','レ','レ#','ミ','ファ','ファ#','ソ','ソ#','ラ','ラ#','シ'];
 const COLS=['#e0533a','#2f7fd8','#d9a514','#2fa36b','#9b4fd1','#e07a1f','#d64f9a','#2aa7b8','#8db82a','#4b5bd6','#8a6a4f','#6b6b6b','#5fb3e8','#e8768a','#7a8f2a','#3d4f7c'],MAXP=16;
@@ -487,7 +489,7 @@ function renderGrid(){
 }
 function renderChips(){
  $('chips').innerHTML=''+S.parts.map((q,k)=>`<button type="button" class="chip${k===active?' on':''}" data-k="${k}" style="--pc:${q.c}"><i></i>${esc(q.n)}<small style="font-weight:400;color:var(--mut)">${INST[q.i][0]}</small></button>`).join('');
- const f=$('pf');f.innerHTML='<option value="all">全パート</option>'+S.parts.map((q,k)=>q.hd?'':`<option value="${k}">${esc(q.n)}</option>`).join('');
+ const f=$('pf');f.innerHTML='<option value="all">すべてのパート</option>'+S.parts.map((q,k)=>q.hd?'':`<option value="${k}">${esc(q.n)}</option>`).join('');
  if(filt!=='all'&&(+filt>=S.parts.length||S.parts[+filt].hd))filt='all';f.value=filt;
 }
 function seqParse(k,txt){
@@ -600,7 +602,7 @@ function renderCards(){
   return `<article class="card${q.mu?' muted':''}" style="--pc:${q.c}" data-k="${k}"><div class="chd"><button type="button" class="csw" data-cp="${k}"${editing?'':' disabled'} aria-label="色" aria-haspopup="dialog" aria-expanded="false" id="pc${k}"><i style="background:${q.c}"></i></button><input type="text" data-f="n"${editing?'':' disabled'} value="${esc(q.n)}" aria-label="パート名" id="pn${k}" maxlength="20"><select data-f="i"${editing?'':' disabled'} aria-label="楽器" id="pi${k}">${opts}</select>${S.parts.length>1?`<button type="button" class="del eo" data-del="${k}" aria-label="パートを削除"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>`:''}</div>
   <div class="under"><span>下：<b>${INST[q.i][1]}</b></span><button type="button" class="mute eye" data-hide="${k}" aria-pressed="${!!q.hd}" aria-label="非表示" title="非表示"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/>${q.hd?'<path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':''}</svg></button><button type="button" class="mute" data-mute="${k}" aria-pressed="${!!q.mu}" aria-label="ミュート" title="ミュート"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(${q.mu?-1.5:-1} 0)"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${q.mu?'<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'}</g></svg></button></div>
   <div class="blks">${bl.length?bl.map(p=>`<span class="blk"><em>${nm(k,p)}</em>${p}回<small>${jpn(k,p)}</small></span>`).join(''):'<span class="none">音なし</span>'}</div>
-  <div class="seqw"><button type="button" class="seqc" data-copy="${k}">コピー</button><textarea class="seqt" data-seq="${k}" spellcheck="false" autocomplete="off" aria-label="叩く順" rows="${Math.ceil(Math.ceil(S.len/S.meas)/4)}"${editing?'':' readonly'}>${esc(seqText(k))}</textarea></div></article>`}).join('');
+  <div class="seqw"><button type="button" class="seqc" data-copy="${k}">コピーする</button><textarea class="seqt" data-seq="${k}" spellcheck="false" autocomplete="off" aria-label="叩く順" rows="${Math.ceil(Math.ceil(S.len/S.meas)/4)}"${editing?'':' readonly'}>${esc(seqText(k))}</textarea></div></article>`}).join('');
  if(keep){const t=document.querySelector(`.seqt[data-seq="${keep.k}"]`);if(t){t.value=keep.v;t.classList.toggle('bad',keep.bad);t.focus();t.setSelectionRange(keep.a,keep.b)}}
 }
 function perf(st,cnt){
@@ -697,11 +699,11 @@ function sched(){
   nextT+=dur;
  }
 }
-function play(){if(!AC())return;playing=true;cur=startStep;cnt0=countIn=$('cin').checked?S.meas:0;nextT=ac.currentTime+.08;timer=setInterval(sched,25);sched();{const b=$('playB');b.classList.add('on');b.setAttribute('aria-label','停止')}}
-function stop(){playing=false;clearInterval(timer);{const b=$('playB');b.classList.remove('on');b.setAttribute('aria-label','再生')}const ph=$('ph');if(ph)ph.style.display='none';perf(startStep)}
+function play(){if(!AC())return;playing=true;cur=startStep;cnt0=countIn=$('cin').checked?S.meas:0;nextT=ac.currentTime+.08;timer=setInterval(sched,25);sched();{const b=$('playB');b.classList.add('on');b.setAttribute('aria-label','止める')}}
+function stop(){playing=false;clearInterval(timer);{const b=$('playB');b.classList.remove('on');b.setAttribute('aria-label','再生する')}const ph=$('ph');if(ph)ph.style.display='none';perf(startStep)}
 
 $('playB').onclick=()=>playing?stop():play();
-function setEdit(on){editing=on;sel=null;document.body.classList.toggle('editing',on);const b=$('editB');b.setAttribute('aria-pressed',on);b.textContent=on?'保存':'編集';render()}
+function setEdit(on){editing=on;sel=null;document.body.classList.toggle('editing',on);const b=$('editB');b.setAttribute('aria-pressed',on);b.textContent=on?'保存する':'編集する';render()}
 $('editB').onclick=()=>setEdit(!editing);
 const isDark=()=>document.documentElement.dataset.theme==='dark';
 const themeLabel=()=>{$('themeT').textContent='テーマ'};
@@ -739,7 +741,7 @@ function openCP(b){closeDD();const k=+b.dataset.cp,org=S.parts[k].c.toLowerCase(
  const m=document.createElement('div');m.className='ddm cpm';m.setAttribute('role','dialog');m.setAttribute('aria-label','パートの色');
  m.innerHTML='<div class="sv"><i></i></div><div class="hu"><i></i></div><div class="rw"><span class="cu"></span><input spellcheck="false" maxlength="7" aria-label="色コード"></div>'+
   '<div class="sw">'+PAL.map(c=>`<button type="button" data-c="${c}" aria-label="${c}" style="--sw:${c}"></button>`).join('')+'</div>'+
-  '<div class="ft"><button type="button" data-x="0">取り消し</button><button type="button" class="pri" data-x="1">決定</button></div>';
+  '<div class="ft"><button type="button" data-x="0">やめる</button><button type="button" class="pri" data-x="1">この色にする</button></div>';
  const sv=m.querySelector('.sv'),svI=sv.firstChild,hu=m.querySelector('.hu'),huI=hu.firstChild,cu=m.querySelector('.cu'),tx=m.querySelector('input');
  const show=c=>{sw.style.background=c;if(card)card.style.setProperty('--pc',c)};
  const paint=fromText=>{hx=v2h(...hsv);sv.style.background=`linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(${hsv[0]},100%,50%))`;
@@ -779,9 +781,9 @@ $('cpAll').onclick=e=>{const b=e.currentTarget,o=b.textContent;
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([CODE+'\n'],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);b.textContent='保存しました';setTimeout(()=>b.textContent=o,1600)};
 $('impB').onclick=async()=>{
  const m=$('inp').value.match(/NB(?:LS|[01]):[A-Za-z0-9_-]+/),msg=$('msg');
- if(!m){msg.textContent='コードが見つかりません';return}
+ if(!m){msg.textContent='コードが見つかりません。NBLS: で始まるコードを貼り付けてください。';return}
  try{const o=clean(await dec(m[0]));if(!o)throw 0;if(playing)stop();snap();S=o;active=0;startStep=0;filt='all';render();msg.textContent=`読み込みました`;window.scrollTo({top:0,behavior:'smooth'})}
- catch(e){msg.textContent='読み込めませんでした'}
+ catch(e){msg.textContent='コードを読み込めませんでした。途中で切れていないか確かめてください。'}
 };
 document.addEventListener('keydown',e=>{
  const tg=e.target.tagName;
