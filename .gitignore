@@ -1,0 +1,10 @@
+
+# 個人用の AI 設定は Git に入れない（チームの決まりは置かない）
+CLAUDE.local.md
+.claude/settings.local.json
+# 秘密情報
+.env
+.env.*
+# 値の入っていない見本は Git に入れる
+!.env.example
+secrets/

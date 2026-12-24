@@ -1,0 +1,4 @@
+# AEL が作るファイルは整形しない（書きかえると ael の手順と食い違う）
+.agents/
+.claude/skills/
+.ael/.gen/
