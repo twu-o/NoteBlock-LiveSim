@@ -1,0 +1,24 @@
+name: a11y
+
+# 色のコントラスト比が WCAG 2.2 AA の基準を満たしているかを調べる（common_a11y の M1・M2）。
+# 依存ライブラリなし。GitHub のランナーに最初から入っている Node.js で動かす。
+# 色の組は a11y/contrast.json に書く（値は Figma の変数から写す）。
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Contrast (WCAG 2.2 AA)
+        run: |
+          node --version
+          node tools/a11y/contrast.mjs a11y/contrast.json

@@ -1,0 +1,23 @@
+{
+  "$comment": "index.html の :root（Light）と :root[data-theme=dark]（Dark）の色。--mut は小さい文字にも使うので min 4.6。--ink は 26px の太字にだけ使うので large-text。",
+  "pairs": [
+    { "name": "txt on page (Light)", "fg": "#43423e", "bg": "#efefec", "use": "text" },
+    { "name": "txt on board (Light)", "fg": "#43423e", "bg": "#fcfcfb", "use": "text" },
+    { "name": "txt on pad (Light)", "fg": "#43423e", "bg": "#eaeae7", "use": "text" },
+    { "name": "mut on page (Light)", "fg": "#696863", "bg": "#efefec", "use": "text", "min": 4.6 },
+    { "name": "mut on board (Light)", "fg": "#696863", "bg": "#fcfcfb", "use": "text", "min": 4.6 },
+    { "name": "mut on pad (Light)", "fg": "#696863", "bg": "#eaeae7", "use": "text", "min": 4.6 },
+    { "name": "mut on menu (Light)", "fg": "#696863", "bg": "#fdfdfc", "use": "text", "min": 4.6 },
+    { "name": "ink on board (Light)", "fg": "#8a8982", "bg": "#fcfcfb", "use": "large-text" },
+    { "name": "acc on board (Light)", "fg": "#3b82f6", "bg": "#fcfcfb", "use": "ui" },
+    { "name": "txt on page (Dark)", "fg": "#ece6da", "bg": "#1c1a17", "use": "text" },
+    { "name": "txt on board (Dark)", "fg": "#ece6da", "bg": "#2b2824", "use": "text" },
+    { "name": "txt on pad (Dark)", "fg": "#ece6da", "bg": "#3a3630", "use": "text" },
+    { "name": "mut on page (Dark)", "fg": "#a7a092", "bg": "#1c1a17", "use": "text", "min": 4.6 },
+    { "name": "mut on board (Dark)", "fg": "#a7a092", "bg": "#2b2824", "use": "text", "min": 4.6 },
+    { "name": "mut on pad (Dark)", "fg": "#a7a092", "bg": "#3a3630", "use": "text", "min": 4.6 },
+    { "name": "mut on menu (Dark)", "fg": "#a7a092", "bg": "#332f2a", "use": "text", "min": 4.6 },
+    { "name": "ink on board (Dark)", "fg": "#9a9385", "bg": "#2b2824", "use": "large-text" },
+    { "name": "acc on board (Dark)", "fg": "#3b82f6", "bg": "#2b2824", "use": "ui" }
+  ]
+}
