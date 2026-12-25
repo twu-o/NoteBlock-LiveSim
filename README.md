@@ -37,7 +37,7 @@ https://twu-o.github.io/NoteBlock-LiveSim/
 4. 「保存する」で編集を終え、▶ で再生して、光るブロックを目で追いながら叩きやすさを確かめます。
 5. 「書き出す」で共有コードをテキストファイルに保存するか、コード欄の「コピーする」でコピーして仲間に送ります。受け取った人はコードを貼り付けて「読み込む」で読み込めます。
 
-編集内容はブラウザ（localStorage）に自動で保存されます。
+編集内容はブラウザー（localStorage）に自動で保存されます。
 
 ## サンプル曲
 
@@ -46,6 +46,23 @@ https://twu-o.github.io/NoteBlock-LiveSim/
 
 ```
 NBLS:TZI9bttAEEbvMm6n2PkhtdqrCCroSAYE2IYRC0EAQ0W0ReIiSJtUseE0KXKAALnNAjlHQM7OxA358PHj290hH-B4OF7voUD78LmdH-369-t3QLi8u4FCKSHsDu-gEMLNfrqHogjX-1somhHuprfHeyibB7idHfW51V-tfmznF0A4QEkIb6DAxT4NIhOc0IvfWv3Tzr-tRb3FV6urXX7Vemz1Z6tP1uLe2q2ngfRV60s7_5ivtbb6yboaxknGSzhtEd5D2WwSjpi2uKF-ZyRZQBwUaVhgcBj9UUaiBdYOlJCSEQUxZgNxUF81VLQKCiuFlkPLoWXXsvqrPASN8eoqKMeraydJXSLctyTiEFoJrYw-A1kF5ZhU8qWUgtiXUgnSvqgODmNfdP4ctHwGu-vsoWXmFmQPyKu0fDLysZKNtUPUOcxRZ6_bsMhGZJEkb4lvRbwuURev28nJztsjdYP6bhImZPvHGGU5nQWjB7kH829kCbFHGtHoUfaIQx1udjmHnV0voRfXS-jF9RJ6db3-37rrteu3p38
+```
+
+## 開発
+
+画面は `index.html` 1 枚です。進め方・言葉・アクセシビリティの決まりは、共通セット（twu-o/common）の写しの `common_*` にあります。作業の入口は [CLAUDE.md](CLAUDE.md) です。
+
+| ファイル                                   | 役割                                                           |
+| ------------------------------------------ | -------------------------------------------------------------- |
+| `index.html`                               | 画面のすべて（HTML・CSS・JS）。GitHub Pages でそのまま公開する |
+| `CHANGELOG.md`                             | 公開した版ごとの変更の記録                                     |
+| `a11y/contrast.json`・`tools/a11y/`        | 色のコントラストを調べる組と道具（CI でも動く）                |
+| `common_*/`                                | 共通セットの写し（進め方・CI・アクセシビリティ・言葉・公開）   |
+
+色を変えたら、次のコマンドでコントラストを確かめます。
+
+```sh
+node tools/a11y/contrast.mjs a11y/contrast.json
 ```
 
 ## 外部リソース
