@@ -1,6 +1,6 @@
 # 変更の記録
 
-このプロジェクトの、公開した版ごとの変更を書く。版の付け方は [Semantic Versioning](https://semver.org/lang/ja/)（[バージョンの付け方](https://github.com/twu-o/.github/blob/main/docs/versioning.md)）。
+このプロジェクトの、公開したバージョンごとの変更を書く。バージョンは [Semantic Versioning](https://semver.org/lang/ja/) に従って付ける（[バージョンの付け方](https://github.com/twu-o/.github/blob/main/docs/versioning.md)）。
 新しい版を上に書く。まだ公開していない変更は「未公開」に書きためる。
 
 ## 未公開
