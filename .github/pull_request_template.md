@@ -14,7 +14,7 @@
 <!-- 実行したコマンドと結果をそのまま書く。失敗したもの・実行しなかったものも書く -->
 
 ```text
-$ node tools/a11y/contrast.mjs a11y/contrast.json
+$ node <kit>/color/contrast.mjs a11y/contrast.json
 （結果）
 ```
 
@@ -26,7 +26,7 @@ $ node tools/a11y/contrast.mjs a11y/contrast.json
 
 ## アクセシビリティ（画面を変えたときだけ）
 
-<!-- common_a11y/checklist.md の「人が見る」項目のうち、この PR に関係するものだけ残す。関係ないなら節ごと消す -->
+<!-- kit の a11y/checklist.md の「手動で確認する項目」のうち、この PR に関係するものだけ残す。関係ないなら節ごと消す -->
 
 - [ ] H1 キーボードだけで全部の操作ができ、フォーカスが見える・隠れない
 - [ ] H2 ドラッグ・長押し・なぞる操作に、ボタンやキーの代わりがある
